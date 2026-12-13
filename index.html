@@ -740,6 +740,207 @@ h1.display{
   .spec-row:nth-child(2) .k{background:var(--coral);}
   .spec-row:nth-child(3) .k{background:#8B8FA3;}
 }
+
+/* ===== MOBILE FULL-SCREEN BREAKOUT (YouTube mobile traffic) ===== */
+@media (max-width:560px){
+  body{
+    padding:0;
+    align-items:stretch;
+    justify-content:stretch;
+    background:var(--white);
+  }
+  body::before, body::after, .grain-layer{display:none;}
+  .stage{
+    gap:0;
+    max-width:100%;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+  }
+  .headline-col{display:none;}
+  .phone-col{flex:1; display:flex; width:100%;}
+  .phone, .phone.laptop-mode{
+    width:100% !important;
+    max-width:100% !important;
+    height:auto !important;
+    min-height:100vh;
+    min-height:100dvh;
+    max-height:none !important;
+    border-radius:0 !important;
+    padding:0 !important;
+    margin:0 !important;
+    background:var(--white) !important;
+    box-shadow:none !important;
+    transform:none !important;
+    animation:none !important;
+  }
+  .phone::before, .phone.laptop-mode::after, .island{display:none !important;}
+  .screen, .phone.laptop-mode .screen{border-radius:0 !important; min-height:100dvh;}
+  .statusbar{padding:12px 18px 4px;}
+  .screen-body{padding:10px 18px 22px;}
+}
+
+/* ===== QUIZ PROGRESS & ACCESSIBILITY ===== */
+.q-progress-track{
+  width:100%; height:4px; background:var(--bg-2); border-radius:100px;
+  overflow:hidden; margin-bottom:14px;
+}
+.q-progress-fill{
+  height:100%; width:0%; background:linear-gradient(90deg,var(--coral),#FFC24B);
+  border-radius:100px; transition:width .35s cubic-bezier(.2,.8,.2,1);
+}
+.q-meta-row{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;
+}
+.q-meta-row .qcounter{margin-bottom:0;}
+.q-eta{
+  font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--ink-soft);
+}
+button:focus-visible, a:focus-visible{
+  outline:2px solid var(--coral);
+  outline-offset:2px;
+}
+
+/* ===== UPGRADED GATE TEASER & RETURNING SUB ===== */
+.gate-teaser{
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:13px 14px;
+  margin-bottom:16px;
+  background:linear-gradient(160deg, rgba(255,157,46,0.08), rgba(42,171,238,0.05));
+}
+.gate-teaser-top{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;
+}
+.gate-match-pill{
+  font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;
+  color:#1A0F00; background:var(--coral); padding:3px 9px; border-radius:100px;
+}
+.gate-budget-pill{
+  font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--ink-soft);
+}
+.gate-blur-name{
+  font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:16px;
+  filter:blur(5.5px); user-select:none; pointer-events:none; margin-bottom:8px;
+}
+.gate-blur-chips{
+  display:flex; flex-wrap:wrap; gap:6px; filter:blur(3.5px);
+  user-select:none; pointer-events:none;
+}
+.gate-blur-chips span{
+  font-size:10.5px; padding:3px 8px; border-radius:8px;
+  background:var(--bg-2); border:1px solid var(--line); color:var(--ink-soft);
+}
+.returning-banner{
+  background:rgba(61,214,140,0.12);
+  border:1px solid rgba(61,214,140,0.35);
+  color:var(--ok);
+  border-radius:12px;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:600;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+/* ===== UPGRADED RESULT CARDS ===== */
+.phone-card-top{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px;
+}
+.match-badge{
+  font-family:'JetBrains Mono', monospace; font-size:10.5px; font-weight:700;
+  color:var(--ok); background:rgba(61,214,140,0.12);
+  border:1px solid rgba(61,214,140,0.3); padding:2px 8px; border-radius:100px;
+}
+.price-badge{
+  font-family:'JetBrains Mono', monospace; font-size:10.5px; font-weight:600;
+  color:var(--ink-soft);
+}
+.spec-chips{
+  display:flex; flex-wrap:wrap; gap:5px; margin:0 0 10px;
+}
+.spec-chip{
+  font-size:10.5px; font-weight:600; color:var(--ink);
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:3px 8px; border-radius:8px;
+}
+.result-actions-row{
+  display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;
+}
+.btn-share{
+  background:rgba(255,157,46,0.14); color:var(--coral);
+  border:1px solid rgba(255,157,46,0.35);
+}
+.btn-share:hover{filter:brightness(1.1);}
+
+/* ===== QUICK TWEAK & COMPARE TOGGLE ===== */
+.result-controls{
+  display:flex; flex-direction:column; gap:10px; margin-bottom:14px;
+}
+.quick-tweak{
+  display:grid; grid-template-columns:1fr 1fr; gap:8px;
+}
+.tweak-field{
+  display:flex; flex-direction:column; gap:4px;
+}
+.tweak-label{
+  font-family:'JetBrains Mono', monospace; font-size:10px; font-weight:600;
+  text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);
+}
+.tweak-select{
+  width:100%; background:var(--bg-2); color:var(--ink);
+  border:1.5px solid var(--line); border-radius:10px;
+  padding:8px 10px; font-family:'Inter', sans-serif; font-size:12px; font-weight:600;
+  cursor:pointer; outline:none;
+}
+.tweak-select:focus{border-color:var(--coral);}
+.view-toggle{
+  display:grid; grid-template-columns:1fr 1fr; gap:4px;
+  background:var(--bg-2); border:1px solid var(--line); border-radius:11px; padding:3px;
+}
+.view-toggle-btn{
+  border:none; background:transparent; color:var(--ink-soft);
+  font-family:'Inter', sans-serif; font-size:12px; font-weight:600;
+  padding:7px 8px; border-radius:8px; cursor:pointer; transition:background .15s, color .15s;
+}
+.view-toggle-btn.active{
+  background:var(--coral); color:#1A0F00;
+}
+.compare-wrap{
+  border:1.5px solid var(--line); border-radius:16px; overflow:hidden;
+  background:var(--bg-2); margin-bottom:12px;
+}
+.compare-table{
+  width:100%; border-collapse:collapse; table-layout:fixed; font-size:11.5px;
+}
+.compare-table th, .compare-table td{
+  padding:9px 7px; border-bottom:1px solid var(--line); border-right:1px solid var(--line);
+  vertical-align:top; text-align:left; word-wrap:break-word;
+}
+.compare-table th:last-child, .compare-table td:last-child{border-right:none;}
+.compare-table tr:last-child td{border-bottom:none;}
+.compare-table th{
+  background:rgba(255,157,46,0.08); font-family:'Space Grotesk', sans-serif;
+  font-weight:700; font-size:12px; color:var(--ink);
+}
+.compare-rank{
+  display:inline-block; font-family:'JetBrains Mono', monospace; font-size:10px;
+  background:var(--coral); color:#1A0F00; padding:1px 6px; border-radius:100px; margin-bottom:4px;
+}
+.compare-row-label{
+  font-family:'JetBrains Mono', monospace; font-size:9.5px; color:var(--ink-soft);
+  text-transform:uppercase; display:block; margin-bottom:2px;
+}
+.compare-buy{
+  display:block; text-align:center; text-decoration:none; font-weight:700; font-size:11px;
+  color:#1A0F00; background:var(--coral); border-radius:8px; padding:7px 4px;
+}
+.author-trust{
+  font-size:11px; color:var(--ink-soft); text-align:center;
+  margin:10px 0 4px; padding:8px 10px; border-radius:10px;
+  background:rgba(255,157,46,0.08); border:1px solid rgba(255,157,46,0.2);
+}
 </style>
 </head>
 <body>
@@ -750,7 +951,7 @@ h1.display{
   <div class="headline-col headline-wrap">
     <div class="eyebrow"><span class="dot"></span> Подбор техники · умный алгоритм</div>
     <h1 class="display">Какой гаджет тебе действительно подходит?</h1>
-    <p class="sub">Пройди тест из 15 вопросов — и получи персональную подборку смартфона или ноутбука, собранную под твои привычки, бюджет и приоритеты.</p>
+    <p class="sub">Пройди тест из 15 вопросов — и получи персональную подборку смартфона, ноутбука, планшета или ТВ-приставки, собранную под твои привычки, бюджет и приоритеты.</p>
     <div class="side-strip">
       <div class="spec-row"><span class="k"></span> Результат открывается после подписки на канал</div>
       <div class="spec-row"><span class="k"></span> ~2 минуты, без регистрации</div>
@@ -840,7 +1041,11 @@ h1.display{
         <!-- QUIZ -->
         <div class="view hidden" id="view-quiz">
           <div class="q-wrap" id="qWrap">
-            <div class="qcounter" id="qcounter">ВОПРОС 1 ИЗ 15</div>
+            <div class="q-progress-track"><div class="q-progress-fill" id="qProgressFill"></div></div>
+            <div class="q-meta-row">
+              <div class="qcounter" id="qcounter">ВОПРОС 1 ИЗ 15</div>
+              <div class="q-eta" id="qEta">~2 мин</div>
+            </div>
             <div class="qtitle" id="qtitle"></div>
             <div class="options" id="qoptions"></div>
           </div>
@@ -871,16 +1076,22 @@ h1.display{
           <div class="gate-icon">
             <svg width="26" height="26" viewBox="0 0 240 240"><circle cx="120" cy="120" r="120" fill="#2AABEE"/><path fill="#fff" d="M180 72l-22 106c-1.6 7.4-6 9.2-12.2 5.7l-33.8-25-16.3 15.7c-1.8 1.8-3.3 3.3-6.8 3.3l2.4-34.6 63-57c2.7-2.4-.6-3.8-4.2-1.4l-77.8 49-33.5-10.5c-7.3-2.3-7.4-7.3 1.5-10.8l131-50.5c6.1-2.3 11.4 1.4 8.7 10.1z"/></svg>
           </div>
-          <div class="gate-title">Готово! Остался последний шаг 🚀</div>
-          <div class="gate-sub">Перейди в Telegram, подпишись на канал и вернись сюда. После проверки увидишь свой подбор смартфонов 📱</div>
-          <div class="result-preview">
-            <div class="rp-line"></div>
-            <div class="rp-line"></div>
-            <div class="rp-line"></div>
+          <div class="gate-title">Готово! Топ-3 подобран 🚀</div>
+          <div class="gate-sub" id="gateSub">Подпишись на Telegram-канал, вернись сюда и сразу открой свою персональную подборку</div>
+          <div class="gate-teaser" id="gateTeaser">
+            <div class="gate-teaser-top">
+              <span class="gate-match-pill" id="gateMatchPill">№1 • 96% совпадение</span>
+              <span class="gate-budget-pill" id="gateBudgetPill">Под твой бюджет</span>
+            </div>
+            <div class="gate-blur-name" id="gateBlurName">Персональная модель №1</div>
+            <div class="gate-blur-chips" id="gateBlurChips">
+              <span>OLED 120 Гц</span><span>IP68</span><span>Топ за цену</span>
+            </div>
           </div>
+          <div class="returning-banner hidden" id="returningBanner">✓ Подписка уже подтверждена ранее</div>
           <div class="gate-actions">
             <button class="btn btn-tg" id="tgLink" onclick="onSubscribeClicked()">Подписаться на канал</button>
-            <button class="btn btn-ghost hidden" id="getResultBtn" onclick="verifySub()">Я подписался! Получить результат</button>
+            <button class="btn btn-coral hidden" id="getResultBtn" onclick="verifySub()">Я подписался! Получить результат</button>
             <p class="hint" id="subHint">Кнопка получения результата появится здесь после перехода в канал</p>
           </div>
         </div>
@@ -902,7 +1113,25 @@ h1.display{
               <div class="result-title">Твоя подборка готова</div>
               <p class="result-summary" id="resultSummary">Собираю итог…</p>
             </div>
+            <div class="result-controls" id="resultControls">
+              <div class="quick-tweak">
+                <div class="tweak-field">
+                  <label class="tweak-label" for="tweakBudget">Бюджет</label>
+                  <select class="tweak-select" id="tweakBudget" onchange="onQuickTweak('budget', this.value)"></select>
+                </div>
+                <div class="tweak-field">
+                  <label class="tweak-label" for="tweakPlatform" id="tweakPlatformLabel">Платформа</label>
+                  <select class="tweak-select" id="tweakPlatform" onchange="onQuickTweak('platform', this.value)"></select>
+                </div>
+              </div>
+              <div class="view-toggle" role="tablist">
+                <button class="view-toggle-btn active" id="tabCards" onclick="setResultMode('cards')">Карточки</button>
+                <button class="view-toggle-btn" id="tabCompare" onclick="setResultMode('compare')">Сравнить ТОП-3</button>
+              </div>
+            </div>
             <div id="phoneCards"></div>
+            <div id="compareView" class="hidden"></div>
+            <div class="author-trust">Базу моделей и цен обновляю вручную по реальным тестам — Пшеничный</div>
             <p class="affiliate-note hidden" id="affiliateNote">Ссылки на AliExpress — партнёрские: если купишь по ним, каналу капнет небольшой процент, тебе это ничего не стоит.</p>
 
             <div class="social-block">
@@ -916,7 +1145,10 @@ h1.display{
               </div>
             </div>
 
-            <button class="btn btn-ghost" style="margin-top:14px;" onclick="restartQuiz()">Пройти тест ещё раз</button>
+            <div class="result-actions-row">
+              <button class="btn btn-share" id="shareResultBtn" onclick="shareResult()">Поделиться</button>
+              <button class="btn btn-ghost" onclick="restartQuiz()">Пройти ещё раз</button>
+            </div>
           </div>
         </div>
 
@@ -934,138 +1166,90 @@ const QUESTIONS_PHONE = [
 {
   q:"Какой бюджет ты рассматриваешь?",
   opts:[
-    {t:"До 15 000 ₽", w:{budget:3}},
-    {t:"15 000–30 000 ₽", w:{budget:2, xiaomi:1}},
-    {t:"30 000–60 000 ₽", w:{xiaomi:2, samsung:1}},
-    {t:"60 000–100 000 ₽", w:{samsung:2, iphone:1, pixel:1}},
-    {t:"Бюджет не важен, главное качество", w:{iphone:2, samsung:2}}
-  ]
-},
-{
-  q:"Смартфон какого размера тебе нужен?",
-  opts:[
-    {t:"Компактный (до 6.1\")", w:{iphone:2, pixel:1}},
-    {t:"Стандартный (6.3\"–6.6\")", w:{samsung:2, xiaomi:1}},
-    {t:"Большой (6.7\" и больше)", w:{gaming:2, samsung:1}},
-    {t:"Складной", w:{samsung:3}},
-    {t:"Не имеет значения", w:{}}
-  ]
-},
-{
-  q:"Какой цвет смартфона ты предпочитаешь?",
-  opts:[
-    {t:"Светлый (белый, серебро)", w:{}},
-    {t:"Строгий (чёрный, серый)", w:{}},
-    {t:"Яркий (красный, синий, жёлтый)", w:{}},
-    {t:"Не важно, будет в чехле", w:{}}
-  ]
-},
-{
-  q:"Какой дисплей ты предпочитаешь?",
-  opts:[
-    {t:"OLED / AMOLED (сочный)", w:{samsung:1, xiaomi:1}},
-    {t:"IPS (спокойный)", w:{budget:2}},
-    {t:"Мне всё равно / не разбираюсь", w:{}}
-  ]
-},
-{
-  q:"Какая частота обновления экрана тебе нужна?",
-  opts:[
-    {t:"60 Гц (стандарт)", w:{budget:2}},
-    {t:"90 Гц (компромисс)", w:{xiaomi:1}},
-    {t:"120 Гц и более (ультраплавно)", w:{samsung:1, gaming:1}},
-    {t:"Адаптивная (LTPO)", w:{iphone:2, samsung:1}}
-  ]
-},
-{
-  q:"Какую роль для тебя играет камера?",
-  opts:[
-    {t:"Главный критерий выбора", w:{pixel:3, iphone:2, vivo:2}},
-    {t:"Важна, но без фанатизма", w:{samsung:1}},
-    {t:"Нужна только для дела", w:{budget:1}},
-    {t:"Вообще не важна", w:{gaming:1, budget:1}}
-  ]
-},
-{
-  q:"Собираешься ли ты использовать смартфон и для игр?",
-  opts:[
-    {t:"Да, тяжёлые AAA-проекты", w:{gaming:3}},
-    {t:"Да, но только простые игры", w:{xiaomi:1}},
-    {t:"Редко, для развлечения", w:{samsung:1}},
-    {t:"Нет, игры не интересуют", w:{budget:1, pixel:1}}
-  ]
-},
-{
-  q:"Важен ли для тебя уровень защиты от воды и пыли (IP)?",
-  opts:[
-    {t:"Обязательно IP68 (полная защита)", w:{iphone:2, samsung:2, pixel:1, huawei:1, honor:1}},
-    {t:"Нужен настоящий «бронефон»", w:{gaming:2}},
-    {t:"Не так важно", w:{xiaomi:1, budget:1}}
-  ]
-},
-{
-  q:"Для чего ты чаще всего используешь смартфон?",
-  opts:[
-    {t:"Работа и мессенджеры", w:{iphone:1, pixel:1}},
-    {t:"Соцсети и видео", w:{xiaomi:1, samsung:1}},
-    {t:"Игры", w:{gaming:3}},
-    {t:"Съёмка фото и видео контента", w:{pixel:2, iphone:2, vivo:2, huawei:1}},
-    {t:"Навигация, музыка, всего понемногу", w:{budget:1}}
-  ]
-},
-{
-  q:"Насколько чувствительны твои глаза к мерцанию экрана?",
-  opts:[
-    {t:"Глаза быстро устают", w:{iphone:1, samsung:1}},
-    {t:"Предпочитаю IPS", w:{budget:1}},
-    {t:"Не замечаю / не уверен", w:{xiaomi:1}}
-  ]
-},
-{
-  q:"Что важнее в батарее?",
-  opts:[
-    {t:"Максимальная автономность", w:{xiaomi:2, samsung:1, vivo:1}},
-    {t:"Скорость зарядки", w:{xiaomi:2, oneplus:2}},
-    {t:"Долговечность аккумулятора", w:{iphone:1, pixel:1}},
-    {t:"Просто чтобы хватало на день", w:{budget:1}}
+    {t:"До 15 000 ₽"},
+    {t:"15 000–30 000 ₽"},
+    {t:"30 000–60 000 ₽"},
+    {t:"60 000–100 000 ₽"},
+    {t:"Бюджет не важен, главное качество"}
   ]
 },
 {
   q:"Какая платформа тебе нужна?",
   opts:[
-    {t:"iOS (Apple)", w:{}},
-    {t:"Android (любой бренд)", w:{}},
-    {t:"Без разницы", w:{}}
-  ]
-},
-{
-  q:"Сколько памяти тебе нужно?",
-  opts:[
-    {t:"128 ГБ", w:{budget:1}},
-    {t:"256 ГБ", w:{xiaomi:1, samsung:1}},
-    {t:"512 ГБ", w:{iphone:1, pixel:1}},
-    {t:"1 ТБ", w:{samsung:1, gaming:1}},
-    {t:"Не важно", w:{}}
+    {t:"iOS (Apple)"},
+    {t:"Android (любой бренд)"},
+    {t:"Без разницы"}
   ]
 },
 {
   q:"Твой главный приоритет?",
   opts:[
-    {t:"Надёжная рабочая лошадка", w:{samsung:1, iphone:1, honor:1}},
-    {t:"Топ за свои деньги", w:{xiaomi:2, honor:1}},
-    {t:"Самый мощный флагман", w:{iphone:1, samsung:1, gaming:1, oneplus:1}},
-    {t:"Лучший для фото и видео", w:{pixel:2, vivo:2}},
-    {t:"Компактный и удобный", w:{iphone:1}},
-    {t:"Стильный аксессуар", w:{samsung:1, iphone:1}}
+    {t:"Надёжный на каждый день"},
+    {t:"Максимум за свои деньги"},
+    {t:"Топовый флагман"},
+    {t:"Лучшая камера"},
+    {t:"Компактный и удобный"},
+    {t:"Стильный / складной"}
   ]
 },
 {
-  q:"Как часто ты обычно меняешь смартфон?",
+  q:"Какой размер смартфона удобнее?",
   opts:[
-    {t:"Раз в год", w:{gaming:1, samsung:1}},
-    {t:"Раз в 2–3 года", w:{xiaomi:1}},
-    {t:"Раз в 5 лет и дольше", w:{iphone:1, pixel:1}},
-    {t:"Когда сломается", w:{budget:2}}
+    {t:"Компактный (до 6.2\")"},
+    {t:"Универсальный (6.3\"–6.6\")"},
+    {t:"Большой (6.7\" и больше)"},
+    {t:"Складной"},
+    {t:"Не имеет значения"}
+  ]
+},
+{
+  q:"Что важнее в экране?",
+  opts:[
+    {t:"Яркий OLED / AMOLED 120 Гц"},
+    {t:"Максимально плавный (LTPO, экономит батарею)"},
+    {t:"Безопасный для глаз (без мерцания / IPS)"},
+    {t:"Не разбираюсь, лишь бы хороший"}
+  ]
+},
+{
+  q:"Насколько важна камера?",
+  opts:[
+    {t:"Главный критерий (топ фото и видео)"},
+    {t:"Важна, но без фанатизма"},
+    {t:"Только для базовых фото и документов"},
+    {t:"Вообще не важна"}
+  ]
+},
+{
+  q:"Будешь ли играть на смартфоне?",
+  opts:[
+    {t:"Да, в тяжёлые 3D-игры"},
+    {t:"Иногда, в средние игры"},
+    {t:"Простые игры или не играю"}
+  ]
+},
+{
+  q:"Нужна ли защита от воды и ударов?",
+  opts:[
+    {t:"Полная влагозащита (IP68)"},
+    {t:"Нужен настоящий «бронефон»"},
+    {t:"Обычный, будет в чехле"}
+  ]
+},
+{
+  q:"Что важнее в батарее?",
+  opts:[
+    {t:"Чтобы жил 1,5–2 дня без розетки"},
+    {t:"Максимально быстрая зарядка"},
+    {t:"Хватит на полный день"}
+  ]
+},
+{
+  q:"На сколько лет берёшь смартфон?",
+  opts:[
+    {t:"Меняю каждый год"},
+    {t:"На 2–3 года"},
+    {t:"На 4–5 лет и дольше"}
   ]
 }
 ];
@@ -1579,8 +1763,10 @@ function trackEvent(name){
 const INTRO_COPY = {
   phone: {
     title: "Какой смартфон тебе подходит?",
-    sub: "Ответь на 15 вопросов и получи 3 модели, которые реально подходят под твой бюджет и задачи.",
-    footer: "Не переплачивай за бренд — получи честную подборку из всех актуальных смартфонов."
+    sub: "Ответь на 10 быстрых вопросов и получи 3 модели, которые реально подходят под твой бюджет и задачи.",
+    footer: "Не переплачивай за бренд — получи честную подборку из всех актуальных смартфонов.",
+    time: "1 минута",
+    count: "10 вопросов"
   },
   laptop: {
     title: "Какой ноутбук тебе подходит?",
@@ -1606,6 +1792,11 @@ function selectCategory(cat, ev){
   document.getElementById('introTitle').textContent = copy.title;
   document.getElementById('introSub').textContent = copy.sub;
   document.getElementById('introFooter').textContent = copy.footer;
+  const statVals = document.querySelectorAll('#view-intro .stat-value');
+  if(statVals.length >= 2){
+    statVals[0].textContent = copy.time || "2 минуты";
+    statVals[1].textContent = copy.count || "15 вопросов";
+  }
   document.querySelector('.phone').classList.toggle('laptop-mode', cat === 'laptop');
 
   const cardEl = (ev && ev.currentTarget) || (window.event && window.event.currentTarget);
@@ -1621,15 +1812,18 @@ function startQuiz(){
   current = 0;
   answers = new Array(Q().length).fill(null);
   trackEvent('quiz-start-' + category);
+  saveSessionState('quiz');
   show('view-quiz');
   renderQuestion();
 }
 
 function restartQuiz(){
+  clearSessionState();
   category = null;
   current = 0;
   answers = [];
   aiResultCache = null;
+  resultMode = 'cards';
   document.getElementById('getResultBtn').classList.add('hidden');
   document.getElementById('subHint').textContent = 'Кнопка получения результата появится здесь после перехода в канал';
   setBattery(0);
@@ -1651,9 +1845,58 @@ function renderDots(){
   }
 }
 
+const CONFIG = {
+  TELEGRAM_URL: "https://telegram.me/pshenichny_Tech",
+  AFFILIATE_LINK: "https://s.click.aliexpress.com/e/_EwVTtzo",
+  SUB_STORAGE_KEY: "pshenichny_tg_sub_v1",
+  STATE_STORAGE_KEY: "pshenichny_quiz_state_v1",
+  // Опционально: точечные реферальные ссылки на конкретные модели
+  MODEL_LINKS: {}
+};
+
+let resultMode = 'cards';
+
+function saveSessionState(stage){
+  try{
+    if(!category) return;
+    sessionStorage.setItem(CONFIG.STATE_STORAGE_KEY, JSON.stringify({
+      category, current, answers, stage, ts: Date.now()
+    }));
+  }catch(e){}
+}
+
+function clearSessionState(){
+  try{ sessionStorage.removeItem(CONFIG.STATE_STORAGE_KEY); }catch(e){}
+}
+
+const PRICE_LABELS = {
+  phone: ["До 15 000 ₽", "15–30 тыс. ₽", "30–60 тыс. ₽", "60–100 тыс. ₽", "Флагман 100к+"],
+  laptop: ["До 40 000 ₽", "40–80 тыс. ₽", "80–150 тыс. ₽", "150–250 тыс. ₽", "250к+"],
+  tablet: ["До 20 000 ₽", "20–45 тыс. ₽", "45–85 тыс. ₽", "85–150 тыс. ₽", "150к+"],
+  tvbox: ["До 2 000 ₽", "2–4 тыс. ₽", "4–7 тыс. ₽", "7–12 тыс. ₽", "12к+"]
+};
+
+function computeMatchPcts(scores){
+  if(!scores.length) return [];
+  const top = scores[0];
+  return scores.map((sc, idx)=>{
+    const drop = Math.max(0, top - sc);
+    const pct = Math.round(Math.max(82, Math.min(98, 98 - idx * 2 - drop * 1.4)));
+    return pct;
+  });
+}
+
 function renderQuestion(dir){
   const item = Q()[current];
-  document.getElementById('qcounter').textContent = `ВОПРОС ${current+1} ИЗ ${Q().length}`;
+  const total = Q().length;
+  document.getElementById('qcounter').textContent = `ВОПРОС ${current+1} ИЗ ${total}`;
+  const fill = document.getElementById('qProgressFill');
+  if(fill) fill.style.width = (((current + 1) / total) * 100) + '%';
+  const etaEl = document.getElementById('qEta');
+  if(etaEl){
+    const left = total - current;
+    etaEl.textContent = left <= 3 ? 'почти готово' : (left <= 8 ? '~1 мин' : '~2 мин');
+  }
   document.getElementById('qtitle').textContent = item.q;
   const optWrap = document.getElementById('qoptions');
   optWrap.innerHTML='';
@@ -1666,7 +1909,7 @@ function renderQuestion(dir){
   });
   document.getElementById('backBtn').classList.toggle('show', current>0);
   renderDots();
-  setBattery((current/Q().length)*100);
+  setBattery((current/total)*100);
 
   if(dir){
     const wrap = document.getElementById('qWrap');
@@ -1676,6 +1919,21 @@ function renderQuestion(dir){
   }
 }
 
+document.addEventListener('keydown', (e)=>{
+  const quizView = document.getElementById('view-quiz');
+  if(!quizView || quizView.classList.contains('hidden')) return;
+  if(e.key === 'ArrowLeft' || e.key === 'Backspace'){
+    e.preventDefault();
+    goBack();
+    return;
+  }
+  const n = parseInt(e.key, 10);
+  if(n >= 1 && n <= 9){
+    const opts = Q()[current]?.opts;
+    if(opts && n <= opts.length) selectOption(n - 1);
+  }
+});
+
 function selectOption(idx){
   answers[current] = idx;
   renderQuestion();
@@ -1683,6 +1941,7 @@ function selectOption(idx){
   setTimeout(()=>{
     if(current < Q().length-1){
       current++;
+      saveSessionState('quiz');
       renderQuestion('fwd');
     } else {
       setBattery(100);
@@ -1695,6 +1954,7 @@ function selectOption(idx){
 function goBack(){
   if(current>0){
     current--;
+    saveSessionState('quiz');
     renderQuestion('back');
   }
 }
@@ -1709,323 +1969,235 @@ function goBack(){
 */
 const PHONES = [
 // APPLE
+{name:"iPhone 16e", brand:"apple", priceTier:1, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["work","value","compact"]},
 {name:"iPhone 17e", brand:"apple", priceTier:1, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["work","value","compact"]},
 {name:"iPhone 16", brand:"apple", priceTier:2, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["allround","compact"]},
 {name:"iPhone 17", brand:"apple", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, longevitySupport:true, tags:["allround"]},
-{name:"iPhone 16 Plus", brand:"apple", priceTier:3, size:"large", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, longevitySupport:true, tags:["allround"]},
-{name:"iPhone 16 Pro Max", brand:"apple", priceTier:3, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
+{name:"iPhone 16 Plus", brand:"apple", priceTier:3, size:"large", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, longevitySupport:true, enduranceBattery:true, tags:["allround"]},
+{name:"iPhone 17 Air", brand:"apple", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:1, gamingScore:2, ip68:true, longevitySupport:true, tags:["stylish","flagship"]},
+{name:"iPhone 16 Pro Max", brand:"apple", priceTier:3, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, enduranceBattery:true, tags:["flagship","photo"]},
 {name:"iPhone 17 Pro", brand:"apple", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
-{name:"iPhone 17 Pro Max", brand:"apple", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
+{name:"iPhone 17 Pro Max", brand:"apple", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, enduranceBattery:true, tags:["flagship","photo"]},
+{name:"iPhone 18 Pro", brand:"apple", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, fastCharge:true, tags:["flagship","photo"]},
+{name:"iPhone 18 Pro Max", brand:"apple", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, fastCharge:true, enduranceBattery:true, tags:["flagship","photo"]},
+{name:"iPhone Fold", brand:"apple", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","stylish","fold"]},
 // SAMSUNG
 {name:"Samsung Galaxy A16 5G", brand:"samsung", priceTier:0, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, longevitySupport:true, tags:["value","work"]},
+{name:"Samsung Galaxy A17 5G", brand:"samsung", priceTier:0, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, longevitySupport:true, tags:["value","work"]},
+{name:"Samsung Galaxy A26 5G", brand:"samsung", priceTier:0, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:0, ip68:true, longevitySupport:true, tags:["value"]},
 {name:"Samsung Galaxy M36", brand:"samsung", priceTier:0, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, enduranceBattery:true, tags:["value"]},
-{name:"Samsung Galaxy A36 5G", brand:"samsung", priceTier:1, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value"]},
+{name:"Samsung Galaxy XCover7", brand:"samsung", priceTier:1, size:"standard", display:"ips", refresh:60, ltpo:false, cameraScore:0, gamingScore:0, ip68:true, rugged:true, tags:["value","work"]},
+{name:"Samsung Galaxy A36 5G", brand:"samsung", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["value"]},
 {name:"Samsung Galaxy A56 5G", brand:"samsung", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["value","allround"]},
-{name:"Samsung Galaxy S25 FE", brand:"samsung", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, tags:["value","flagship"]},
-{name:"Samsung Galaxy S26", brand:"samsung", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, tags:["flagship","allround"]},
-{name:"Samsung Galaxy S25+", brand:"samsung", priceTier:3, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, tags:["flagship","allround"]},
+{name:"Samsung Galaxy M56", brand:"samsung", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, enduranceBattery:true, tags:["value"]},
+{name:"Samsung Galaxy A57 5G", brand:"samsung", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, longevitySupport:true, tags:["value","allround"]},
+{name:"Samsung Galaxy S24", brand:"samsung", priceTier:2, size:"compact", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, longevitySupport:true, tags:["allround","compact","flagship"]},
+{name:"Samsung Galaxy S25 FE", brand:"samsung", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, longevitySupport:true, tags:["value","flagship"]},
+{name:"Samsung Galaxy Z Flip6", brand:"samsung", priceTier:2, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["stylish","fold","compact"]},
+{name:"Samsung Galaxy S25+", brand:"samsung", priceTier:3, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","allround"]},
+{name:"Samsung Galaxy S25 Edge", brand:"samsung", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","stylish"]},
+{name:"Samsung Galaxy S26", brand:"samsung", priceTier:3, size:"compact", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","allround","compact"]},
+{name:"Samsung Galaxy S24 Ultra", brand:"samsung", priceTier:3, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
 {name:"Samsung Galaxy Z Flip7", brand:"samsung", priceTier:3, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","fold","compact"]},
-{name:"Samsung Galaxy Z Fold7", brand:"samsung", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, tags:["stylish","fold","flagship"]},
-{name:"Samsung Galaxy Z Fold Special Edition", brand:"samsung", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["stylish","fold","flagship"]},
-{name:"Samsung Galaxy S26 Ultra", brand:"samsung", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, tags:["flagship","photo"]},
+{name:"Samsung Galaxy Z Fold6", brand:"samsung", priceTier:3, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, tags:["stylish","fold","flagship"]},
+{name:"Samsung Galaxy Z Fold7", brand:"samsung", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, longevitySupport:true, tags:["stylish","fold","flagship"]},
+{name:"Samsung Galaxy Z Fold8", brand:"samsung", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, tags:["stylish","fold","flagship","photo"]},
+{name:"Samsung Galaxy S26 Ultra", brand:"samsung", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
 // XIAOMI / REDMI / POCO
 {name:"Redmi A5", brand:"xiaomi", priceTier:0, size:"compact", display:"ips", refresh:60, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, tags:["value"]},
+{name:"Redmi 15", brand:"xiaomi", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, enduranceBattery:true, tags:["value"]},
 {name:"Redmi Note 14", brand:"xiaomi", priceTier:0, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["value"]},
-{name:"Redmi Note 15 Pro+", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, fastCharge:true, enduranceBattery:true, tags:["value","allround"]},
-{name:"POCO X8 Pro", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, tags:["value","gaming"]},
-{name:"POCO F7 Pro", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, tags:["value","gaming"]},
-{name:"Xiaomi 15", brand:"xiaomi", priceTier:3, size:"compact", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, tags:["flagship","compact"]},
-{name:"Xiaomi 16 Pro", brand:"xiaomi", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, tags:["flagship"]},
+{name:"POCO C75", brand:"xiaomi", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, tags:["value"]},
+{name:"POCO M7", brand:"xiaomi", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, enduranceBattery:true, tags:["value"]},
+{name:"Redmi Note 15", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["value"]},
+{name:"Redmi Note 15 Pro 5G", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, fastCharge:true, tags:["value","photo","allround"]},
+{name:"POCO X7", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, tags:["value","gaming"]},
+{name:"POCO X8 Pro", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, fastCharge:true, tags:["value","gaming"]},
+{name:"Redmi Turbo 4", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, enduranceBattery:true, tags:["value","gaming"]},
+{name:"Redmi Note 15 Pro+", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, fastCharge:true, enduranceBattery:true, tags:["value","photo"]},
+{name:"Redmi Note 17 Pro", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, enduranceBattery:true, tags:["value","photo"]},
+{name:"POCO F7 Pro", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:3, ip68:true, fastCharge:true, tags:["value","gaming"]},
+{name:"POCO F8 Pro", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["value","gaming"]},
+{name:"Redmi K100", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:false, fastCharge:true, tags:["value","gaming"]},
+{name:"Xiaomi 17T", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, fastCharge:true, tags:["allround","photo"]},
+{name:"Xiaomi 15", brand:"xiaomi", priceTier:3, size:"compact", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship","compact"]},
+{name:"Xiaomi 17T Pro", brand:"xiaomi", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, fastCharge:true, tags:["flagship","photo"]},
+{name:"Xiaomi 18 Pro", brand:"xiaomi", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship","photo"]},
+{name:"Redmi K100 Pro", brand:"xiaomi", priceTier:3, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:false, fastCharge:true, enduranceBattery:true, tags:["gaming","flagship"]},
 {name:"Xiaomi Mix Flip", brand:"xiaomi", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:false, tags:["stylish","fold"]},
-{name:"Xiaomi 15 Ultra", brand:"xiaomi", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, tags:["flagship","photo"]},
-{name:"Xiaomi 16 Ultra", brand:"xiaomi", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, tags:["flagship","photo"]},
+{name:"Xiaomi 15 Ultra", brand:"xiaomi", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship","photo"]},
+{name:"Xiaomi 17 Ultra", brand:"xiaomi", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship","photo"]},
+{name:"Xiaomi 18 Fold", brand:"xiaomi", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:false, tags:["flagship","stylish","fold"]},
 // MOTOROLA
 {name:"Moto E15", brand:"motorola", priceTier:0, size:"compact", display:"ips", refresh:60, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, tags:["value"]},
 {name:"Moto G55 5G", brand:"motorola", priceTier:0, size:"standard", display:"ips", refresh:120, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, enduranceBattery:true, tags:["value"]},
 {name:"Moto G85", brand:"motorola", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["value","stylish"]},
+{name:"Motorola Edge 50 Fusion", brand:"motorola", priceTier:1, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value","stylish"]},
 {name:"Motorola Edge 60 Neo", brand:"motorola", priceTier:1, size:"compact", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["stylish","compact"]},
-{name:"Motorola Edge 60 Pro", brand:"motorola", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish"]},
+{name:"Motorola Edge 60 Pro", brand:"motorola", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, fastCharge:true, tags:["stylish"]},
+{name:"Motorola Edge 70", brand:"motorola", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish"]},
 {name:"Motorola Razr 50", brand:"motorola", priceTier:2, size:"fold", display:"oled", refresh:90, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["stylish","fold","compact"]},
-{name:"Motorola Edge 60 Ultra", brand:"motorola", priceTier:3, size:"large", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, tags:["stylish","flagship"]},
-{name:"Motorola Razr 2026 (60 Ultra)", brand:"motorola", priceTier:3, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["stylish","fold","flagship"]},
+{name:"Motorola Razr 60 Ultra", brand:"motorola", priceTier:3, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["stylish","fold","flagship"]},
+{name:"Motorola Edge 60 Ultra", brand:"motorola", priceTier:3, size:"large", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, fastCharge:true, tags:["stylish","flagship"]},
 // GOOGLE PIXEL
 {name:"Google Pixel 8a", brand:"pixel", priceTier:1, size:"compact", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, longevitySupport:true, tags:["value","photo","compact"]},
-{name:"Google Pixel 9a", brand:"pixel", priceTier:2, size:"compact", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, longevitySupport:true, tags:["value","photo","compact"]},
-{name:"Google Pixel 9 Pro", brand:"pixel", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
+{name:"Google Pixel 9", brand:"pixel", priceTier:2, size:"compact", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, longevitySupport:true, tags:["allround","photo","compact"]},
+{name:"Google Pixel 9a", brand:"pixel", priceTier:2, size:"compact", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, longevitySupport:true, enduranceBattery:true, tags:["value","photo","compact"]},
+{name:"Google Pixel 10a", brand:"pixel", priceTier:2, size:"compact", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, longevitySupport:true, tags:["value","photo","compact"]},
+{name:"Google Pixel 9 Pro", brand:"pixel", priceTier:3, size:"compact", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo","compact"]},
 {name:"Google Pixel 10", brand:"pixel", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, longevitySupport:true, tags:["allround","photo"]},
+{name:"Google Pixel 10 Pro", brand:"pixel", priceTier:4, size:"compact", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo","compact"]},
+{name:"Google Pixel 10 Pro XL", brand:"pixel", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, enduranceBattery:true, tags:["flagship","photo"]},
 {name:"Google Pixel 10 Pro Fold", brand:"pixel", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["stylish","fold","flagship"]},
-{name:"Google Pixel 10 Pro XL", brand:"pixel", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
 // ONEPLUS
 {name:"OnePlus Nord CE5 Lite", brand:"oneplus", priceTier:0, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, tags:["value"]},
-{name:"OnePlus Nord 5", brand:"oneplus", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, fastCharge:true, tags:["value"]},
-{name:"OnePlus 13R", brand:"oneplus", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, fastCharge:true, tags:["value","gaming"]},
-{name:"OnePlus 12", brand:"oneplus", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, fastCharge:true, tags:["value","flagship"]},
-{name:"OnePlus 14 Pro", brand:"oneplus", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, tags:["value","flagship"]},
-{name:"OnePlus 15", brand:"oneplus", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship"]},
-{name:"OnePlus Open 2", brand:"oneplus", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:false, tags:["stylish","fold","flagship"]},
+{name:"OnePlus Nord 4", brand:"oneplus", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, fastCharge:true, tags:["value"]},
+{name:"OnePlus Nord 5", brand:"oneplus", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, fastCharge:true, enduranceBattery:true, tags:["value"]},
+{name:"OnePlus 13R", brand:"oneplus", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, fastCharge:true, enduranceBattery:true, tags:["value","gaming"]},
+{name:"OnePlus Ace 5", brand:"oneplus", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["gaming","value"]},
+{name:"OnePlus 13", brand:"oneplus", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, enduranceBattery:true, tags:["flagship","allround"]},
+{name:"OnePlus 15R", brand:"oneplus", priceTier:3, size:"large", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, enduranceBattery:true, tags:["gaming","flagship"]},
+{name:"OnePlus 15", brand:"oneplus", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, enduranceBattery:true, tags:["flagship"]},
+{name:"OnePlus Open 2", brand:"oneplus", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:false, fastCharge:true, tags:["stylish","fold","flagship"]},
 // REALME
-{name:"Realme 12 Pro+", brand:"realme", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["value","photo"]},
-{name:"Realme 14 Pro+", brand:"realme", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["value","photo"]},
-{name:"Realme GT6", brand:"realme", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:false, tags:["value","gaming"]},
-{name:"Realme GT7 Pro", brand:"realme", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:false, enduranceBattery:true, tags:["value","gaming"]},
-{name:"Realme GT8", brand:"realme", priceTier:3, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:true, tags:["flagship","gaming"]},
+{name:"Realme C75", brand:"realme", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:true, enduranceBattery:true, tags:["value"]},
+{name:"Realme 14 Pro+", brand:"realme", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["value","photo"]},
+{name:"Realme 15 Pro", brand:"realme", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["value","photo"]},
+{name:"Realme 16 Pro+", brand:"realme", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, enduranceBattery:true, tags:["value","photo"]},
+{name:"Realme GT7 Pro", brand:"realme", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:true, enduranceBattery:true, fastCharge:true, tags:["value","gaming"]},
+{name:"Realme GT8 Pro", brand:"realme", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, tags:["gaming","value","flagship"]},
+{name:"Realme GT8", brand:"realme", priceTier:3, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship","gaming"]},
 // OPPO
 {name:"OPPO A5", brand:"oppo", priceTier:0, size:"compact", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:true, tags:["value"]},
-{name:"OPPO Reno13", brand:"oppo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
+{name:"OPPO A5 Pro", brand:"oppo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, rugged:true, tags:["value"]},
 {name:"OPPO Reno14", brand:"oppo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
+{name:"OPPO Reno15", brand:"oppo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
 {name:"OPPO Find X8", brand:"oppo", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
-{name:"OPPO Find X9 Ultra", brand:"oppo", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
-// VIVO
-{name:"Vivo V40", brand:"vivo", priceTier:0, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value","stylish","photo"]},
-{name:"Vivo V50", brand:"vivo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
-{name:"Vivo X100 Pro", brand:"vivo", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
+{name:"OPPO Find X9 Ultra", brand:"oppo", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, enduranceBattery:true, tags:["flagship","photo"]},
+{name:"OPPO Find X10", brand:"oppo", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, fastCharge:true, tags:["flagship","photo"]},
+// VIVO / iQOO
+{name:"Vivo Y29", brand:"vivo", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, enduranceBattery:true, tags:["value"]},
+{name:"Vivo V40", brand:"vivo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
+{name:"Vivo V50", brand:"vivo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, enduranceBattery:true, tags:["stylish","photo"]},
+{name:"iQOO Neo 10", brand:"vivo", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["gaming","value"]},
+{name:"iQOO 16", brand:"vivo", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["value","gaming"]},
 {name:"Vivo X200 Pro", brand:"vivo", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
-{name:"Vivo X210", brand:"vivo", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, enduranceBattery:true, tags:["flagship","photo"]},
+{name:"Vivo X500 Pro", brand:"vivo", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
+{name:"Vivo X300 Ultra", brand:"vivo", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, enduranceBattery:true, tags:["flagship","photo"]},
 // NOTHING & CMF
 {name:"CMF Phone 2", brand:"nothing", priceTier:0, size:"compact", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, tags:["value","stylish"]},
-{name:"Nothing Phone (2a)", brand:"nothing", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["stylish","value"]},
+{name:"Nothing CMF Phone 2 Pro", brand:"nothing", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, enduranceBattery:true, tags:["value","stylish"]},
+{name:"Nothing Phone (3a) Pro", brand:"nothing", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["stylish","value","photo"]},
 {name:"Nothing Phone (3)", brand:"nothing", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, tags:["stylish","flagship"]},
 // HONOR
-{name:"Honor X7b", brand:"honor", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, pwmSafe:true, tags:["value"]},
-{name:"Honor 400", brand:"honor", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, pwmSafe:true, tags:["value","stylish"]},
-{name:"Honor 200 Pro", brand:"honor", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, pwmSafe:true, tags:["value","stylish","photo"]},
-{name:"Honor Magic7 Lite", brand:"honor", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, rugged:true, pwmSafe:true, tags:["value"]},
-{name:"Honor Magic6 Pro", brand:"honor", priceTier:2, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, pwmSafe:true, enduranceBattery:true, tags:["flagship","photo"]},
-{name:"Honor Magic7 Pro", brand:"honor", priceTier:3, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, pwmSafe:true, enduranceBattery:true, tags:["flagship","photo"]},
+{name:"Honor 600 Lite", brand:"honor", priceTier:0, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, pwmSafe:true, tags:["value"]},
+{name:"Honor 400", brand:"honor", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, pwmSafe:true, tags:["value","photo"]},
+{name:"Honor Magic7 Lite", brand:"honor", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, rugged:true, pwmSafe:true, enduranceBattery:true, tags:["value"]},
+{name:"Honor 400 Pro", brand:"honor", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, pwmSafe:true, tags:["value","photo"]},
+{name:"Honor Magic7 Pro", brand:"honor", priceTier:3, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, pwmSafe:true, enduranceBattery:true, fastCharge:true, tags:["flagship","photo"]},
+{name:"Honor Magic8", brand:"honor", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, pwmSafe:true, enduranceBattery:true, fastCharge:true, tags:["flagship","photo"]},
+{name:"Honor Magic8 Pro", brand:"honor", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, pwmSafe:true, enduranceBattery:true, fastCharge:true, tags:["flagship","photo"]},
 {name:"Honor Magic V3", brand:"honor", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:false, pwmSafe:true, tags:["stylish","fold","flagship"]},
 // HUAWEI
 {name:"Huawei nova 13", brand:"huawei", priceTier:0, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:0, ip68:false, tags:["value","stylish"]},
+{name:"Huawei Pura 70", brand:"huawei", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["allround"]},
 {name:"Huawei Mate 70", brand:"huawei", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:1, ip68:true, enduranceBattery:true, tags:["allround","flagship"]},
 {name:"Huawei Pura 80", brand:"huawei", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:1, ip68:true, tags:["flagship","photo"]},
-{name:"Huawei Pura 80 Ultra", brand:"huawei", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:1, ip68:true, tags:["flagship","photo"]},
+{name:"Huawei Pura 90 Ultra", brand:"huawei", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, enduranceBattery:true, tags:["flagship","photo"]},
+{name:"Huawei Mate X6", brand:"huawei", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["stylish","fold","flagship"]},
 // SONY
-{name:"Sony Xperia 10 VI", brand:"sony", priceTier:1, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value","compact"]},
-{name:"Sony Xperia 10 VII", brand:"sony", priceTier:2, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value","compact"]},
+{name:"Sony Xperia 10 VII", brand:"sony", priceTier:2, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, enduranceBattery:true, tags:["value","compact"]},
 {name:"Sony Xperia 1 VII", brand:"sony", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
-// TECNO
+// TECNO & INFINIX
 {name:"Tecno Spark 30", brand:"tecno", priceTier:0, size:"compact", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, tags:["value"]},
-{name:"Tecno Camon 40", brand:"tecno", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["value","photo"]},
+{name:"Tecno Camon 40 Premier 5G", brand:"tecno", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["value","photo"]},
 {name:"Tecno Phantom V Fold", brand:"tecno", priceTier:2, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["stylish","fold","value"]},
-// INFINIX
-{name:"Infinix Smart 9", brand:"infinix", priceTier:0, size:"compact", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, tags:["value"]},
+{name:"Infinix Hot 50", brand:"infinix", priceTier:0, size:"standard", display:"ips", refresh:120, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, tags:["value"]},
 {name:"Infinix Note 50", brand:"infinix", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, enduranceBattery:true, tags:["value"]},
-{name:"Infinix Zero 40", brand:"infinix", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:false, tags:["value","photo"]},
 {name:"Infinix GT 30 Pro", brand:"infinix", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, tags:["value","gaming"]},
-// ZTE / NUBIA (не игровая линейка)
-{name:"Nubia Z70 Ultra", brand:"nubia", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
+// NUBIA / ZTE
+{name:"Nubia Flip", brand:"nubia", priceTier:2, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["stylish","fold","value"]},
+{name:"Nubia Z70 Ultra", brand:"nubia", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, enduranceBattery:true, tags:["flagship","photo"]},
 // ЗАЩИЩЁННЫЕ (RUGGED)
-{name:"CAT S75", brand:"rugged", priceTier:2, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, tags:["value"]},
 {name:"Blackview BV9300", brand:"rugged", priceTier:1, size:"large", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, enduranceBattery:true, tags:["value"]},
-{name:"Blackview Hero 10", brand:"rugged", priceTier:3, size:"fold", display:"oled", refresh:90, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, rugged:true, tags:["stylish","fold","value"]},
-{name:"Ulefone Armor 27 Pro", brand:"rugged", priceTier:2, size:"large", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, tags:["value"]},
-{name:"AGM Glory G2", brand:"rugged", priceTier:2, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, tags:["value"]},
-{name:"Doogee V Max", brand:"rugged", priceTier:2, size:"large", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, enduranceBattery:true, tags:["value"]},
 {name:"Oukitel WP35", brand:"rugged", priceTier:1, size:"large", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, enduranceBattery:true, tags:["value"]},
+{name:"CAT S75", brand:"rugged", priceTier:2, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, tags:["value"]},
+{name:"Ulefone Armor 27 Pro", brand:"rugged", priceTier:2, size:"large", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, enduranceBattery:true, tags:["value"]},
+{name:"Doogee V Max", brand:"rugged", priceTier:2, size:"large", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:true, rugged:true, enduranceBattery:true, tags:["value"]},
+{name:"Blackview Hero 10", brand:"rugged", priceTier:3, size:"fold", display:"oled", refresh:90, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, rugged:true, tags:["stylish","fold","value"]},
 // ИГРОВЫЕ
 {name:"ZTE RedMagic 9S Pro", brand:"gaming", priceTier:2, size:"large", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["gaming","value"]},
-{name:"RedMagic 10 Pro", brand:"gaming", priceTier:3, size:"large", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["gaming","flagship"]},
-{name:"Lenovo Legion Y700", brand:"gaming", priceTier:3, size:"large", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["gaming","flagship"]},
-{name:"ASUS ROG Phone 9", brand:"gaming", priceTier:3, size:"large", display:"oled", refresh:165, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["gaming","flagship"]},
-{name:"ASUS ROG Phone 9 Pro", brand:"gaming", priceTier:4, size:"large", display:"oled", refresh:165, ltpo:false, cameraScore:2, gamingScore:3, ip68:false, fastCharge:true, tags:["gaming","flagship"]},
-// APPLE (доп.)
-{name:"iPhone 16e", brand:"apple", priceTier:1, size:"compact", display:"oled", refresh:60, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["work","value","compact"]},
-// SAMSUNG (доп.)
-{name:"Samsung Galaxy A17 5G", brand:"samsung", priceTier:0, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, longevitySupport:true, tags:["value"]},
-{name:"Samsung Galaxy A26 5G", brand:"samsung", priceTier:0, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:1, gamingScore:0, ip68:true, tags:["value"]},
-{name:"Samsung Galaxy XCover7", brand:"samsung", priceTier:1, size:"standard", display:"ips", refresh:60, ltpo:false, cameraScore:0, gamingScore:0, ip68:true, rugged:true, tags:["value"]},
-{name:"Samsung Galaxy S23 FE", brand:"samsung", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value","allround"]},
-{name:"Samsung Galaxy S24", brand:"samsung", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, tags:["allround","flagship"]},
-{name:"Samsung Galaxy S24 Ultra", brand:"samsung", priceTier:3, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, tags:["flagship","photo"]},
-{name:"Samsung Galaxy Z Flip6", brand:"samsung", priceTier:2, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["stylish","fold","compact"]},
-{name:"Samsung Galaxy Z Fold6", brand:"samsung", priceTier:3, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, tags:["stylish","fold","flagship"]},
-{name:"Samsung Galaxy M56", brand:"samsung", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, enduranceBattery:true, tags:["value"]},
-// XIAOMI (доп.)
-{name:"Redmi 15", brand:"xiaomi", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, tags:["value"]},
-{name:"Redmi Note 15", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["value"]},
-{name:"POCO C75", brand:"xiaomi", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, tags:["value"]},
-{name:"POCO M7", brand:"xiaomi", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, tags:["value"]},
-{name:"POCO X7", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, tags:["value","gaming"]},
-{name:"Redmi Turbo 4", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, tags:["value","gaming"]},
-{name:"Xiaomi Civi 4 Pro", brand:"xiaomi", priceTier:2, size:"compact", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["photo","compact"]},
-{name:"Xiaomi 14 Ultra", brand:"xiaomi", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, tags:["flagship","photo"]},
-// MOTOROLA (доп.)
-{name:"Motorola Edge 50 Fusion", brand:"motorola", priceTier:1, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, tags:["value","stylish"]},
-{name:"Motorola Edge 50 Pro", brand:"motorola", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish"]},
-{name:"Motorola Razr 60", brand:"motorola", priceTier:2, size:"fold", display:"oled", refresh:90, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["stylish","fold","compact"]},
-// GOOGLE PIXEL (доп.)
-{name:"Google Pixel 9", brand:"pixel", priceTier:2, size:"compact", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, longevitySupport:true, tags:["allround","photo","compact"]},
-{name:"Google Pixel 9 Pro XL", brand:"pixel", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
-// ONEPLUS (доп.)
-{name:"OnePlus Nord 4", brand:"oneplus", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, fastCharge:true, tags:["value"]},
-{name:"OnePlus 12R", brand:"oneplus", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:true, fastCharge:true, tags:["value"]},
-{name:"OnePlus Ace 5", brand:"oneplus", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["gaming","value"]},
-{name:"OnePlus 13", brand:"oneplus", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship"]},
-// REALME (доп.)
-{name:"Realme C75", brand:"realme", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:true, tags:["value"]},
-{name:"Realme Narzo 70 Pro", brand:"realme", priceTier:0, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, tags:["value"]},
-{name:"Realme 13 Pro+", brand:"realme", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["value","photo"]},
-{name:"Realme GT6T", brand:"realme", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:2, ip68:false, tags:["value","gaming"]},
-// OPPO (доп.)
-{name:"OPPO A5 Pro", brand:"oppo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, rugged:true, tags:["value"]},
-{name:"OPPO Reno12", brand:"oppo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
-{name:"OPPO Find X8 Pro", brand:"oppo", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
-// VIVO (доп.)
-{name:"Vivo Y29", brand:"vivo", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, tags:["value"]},
-{name:"Vivo V30", brand:"vivo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
-{name:"iQOO Neo 10", brand:"vivo", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, tags:["gaming","value"]},
-{name:"Vivo X200", brand:"vivo", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
-// NOTHING & CMF (доп.)
-{name:"CMF Phone 1", brand:"nothing", priceTier:0, size:"compact", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, tags:["value","stylish"]},
-{name:"Nothing Phone (2a) Plus", brand:"nothing", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["stylish","value"]},
-// HONOR (доп.)
-{name:"Honor X6a", brand:"honor", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, pwmSafe:true, tags:["value"]},
-{name:"Honor Magic6 Lite", brand:"honor", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, rugged:true, pwmSafe:true, tags:["value"]},
-// HUAWEI (доп.)
-{name:"Huawei Pura 70", brand:"huawei", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["allround"]},
-{name:"Huawei Mate X6", brand:"huawei", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["stylish","fold","flagship"]},
-// SONY (доп.)
-{name:"Sony Xperia 5 VI", brand:"sony", priceTier:3, size:"compact", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, tags:["flagship","compact"]},
-{name:"Sony Xperia 1 VI", brand:"sony", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
-// TECNO (доп.)
-{name:"Tecno Pova 6", brand:"tecno", priceTier:0, size:"standard", display:"ips", refresh:120, ltpo:false, cameraScore:0, gamingScore:2, ip68:false, tags:["value","gaming"]},
-{name:"Tecno Camon 30", brand:"tecno", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["value","photo"]},
-// INFINIX (доп.)
-{name:"Infinix Hot 50", brand:"infinix", priceTier:0, size:"standard", display:"ips", refresh:120, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, tags:["value"]},
-{name:"Infinix Note 40 Pro", brand:"infinix", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, enduranceBattery:true, tags:["value"]},
-// ZTE / NUBIA (доп.)
-{name:"ZTE Blade V60", brand:"nubia", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, tags:["value"]},
-{name:"Nubia Flip", brand:"nubia", priceTier:2, size:"fold", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["stylish","fold","value"]},
-// ЗАЩИЩЁННЫЕ (доп.)
-// ИГРОВЫЕ (доп.)
-{name:"ASUS ROG Phone 8", brand:"gaming", priceTier:2, size:"large", display:"oled", refresh:165, ltpo:false, cameraScore:1, gamingScore:3, ip68:true, fastCharge:true, tags:["gaming","value"]},
-// НОВИНКИ 2026 (весна-лето)
-{name:"Huawei Pura 90", brand:"huawei", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:1, ip68:true, enduranceBattery:true, tags:["flagship","photo"]},
-{name:"Huawei Pura 90 Ultra", brand:"huawei", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, enduranceBattery:true, tags:["flagship","photo"]},
-{name:"Realme GT8 Pro", brand:"realme", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:true, tags:["gaming","value","flagship"]},
-{name:"Nothing CMF Phone 2 Pro", brand:"nothing", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, enduranceBattery:true, tags:["value","stylish"]},
-{name:"Vivo X300 Ultra", brand:"vivo", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, enduranceBattery:true, tags:["flagship","photo"]},
-// НОВИНКИ ЛЕТА 2026 (проверено по актуальным обзорам)
-{name:"Xiaomi 17T", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, fastCharge:true, tags:["allround","photo"]},
-{name:"Xiaomi 17T Pro", brand:"xiaomi", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, fastCharge:true, tags:["flagship","photo"]},
-{name:"Redmi Note 15 Pro", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, fastCharge:true, tags:["value","photo"]},
-{name:"Redmi Note 15 Pro+", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, fastCharge:true, enduranceBattery:true, tags:["value","photo"]},
-{name:"Redmi K100", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:false, fastCharge:true, tags:["value","gaming"]},
-{name:"Huawei Pura 90 Pro Max", brand:"huawei", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, enduranceBattery:true, tags:["flagship","photo"]},
-{name:"Samsung Galaxy A56 5G (2026)", brand:"samsung", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:true, longevitySupport:true, tags:["value","allround"]},
-{name:"POCO F8 Pro", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["value","gaming"]},
-{name:"Realme 15 Pro", brand:"realme", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["value","photo"]},
-{name:"OPPO Reno15", brand:"oppo", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish","photo"]},
-{name:"Honor 400 Pro", brand:"honor", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:false, pwmSafe:true, tags:["value","photo"]},
-{name:"Vivo Y19s", brand:"vivo", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, enduranceBattery:true, tags:["value"]},
-{name:"Motorola Edge 70", brand:"motorola", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["stylish"]},
-{name:"Samsung Galaxy S25 Edge", brand:"samsung", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:2, ip68:true, tags:["flagship","compact"]},
-{name:"Google Pixel 9 (2026 discount)", brand:"pixel", priceTier:1, size:"compact", display:"oled", refresh:90, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, longevitySupport:true, tags:["value","photo","compact"]},
-// НОВИНКИ СЕНТЯБРЯ 2026 (проверено по актуальным обзорам)
-{name:"iPhone 17 Air", brand:"apple", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:1, gamingScore:2, ip68:true, longevitySupport:true, tags:["stylish","flagship"]},
-{name:"Xiaomi 17 Pro Max", brand:"xiaomi", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship","photo"]},
-{name:"Xiaomi 17 Ultra", brand:"xiaomi", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship","photo"]},
-{name:"Honor Magic8", brand:"honor", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:2, gamingScore:3, ip68:true, pwmSafe:true, enduranceBattery:true, fastCharge:true, tags:["flagship","photo"]},
-{name:"Honor Magic8 Pro", brand:"honor", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, pwmSafe:true, enduranceBattery:true, fastCharge:true, tags:["flagship","photo"]},
-{name:"Honor Magic8 Ultra", brand:"honor", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, pwmSafe:true, enduranceBattery:true, fastCharge:true, tags:["flagship","photo"]},
-{name:"Honor 600", brand:"honor", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, pwmSafe:true, tags:["value"]},
-{name:"Honor 600 Lite", brand:"honor", priceTier:0, size:"standard", display:"oled", refresh:90, ltpo:false, cameraScore:0, gamingScore:0, ip68:false, pwmSafe:true, tags:["value"]},
-{name:"Google Pixel 10 Pro", brand:"pixel", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
-{name:"OnePlus 15R", brand:"oneplus", priceTier:3, size:"large", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, enduranceBattery:true, tags:["gaming","flagship"]},
-{name:"Samsung Galaxy Z Fold8 Ultra", brand:"samsung", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, tags:["stylish","fold","flagship","photo"]},
-{name:"Realme 16 Pro+", brand:"realme", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:2, ip68:true, enduranceBattery:true, tags:["value","photo"]},
-{name:"Redmi Note 15 Pro 5G", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, fastCharge:true, tags:["value","photo","allround"]},
-{name:"Nothing Phone (3a) Pro", brand:"nothing", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:false, tags:["stylish","value","photo"]},
-{name:"Tecno Camon 40 Premier 5G", brand:"tecno", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, tags:["value","photo"]},
-// НОВИНКИ СЕНТЯБРЯ 2026
-{name:"iPhone 18 Pro", brand:"apple", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
-{name:"iPhone 18 Pro Max", brand:"apple", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, longevitySupport:true, tags:["flagship","photo"]},
-{name:"iPhone Fold", brand:"apple", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, longevitySupport:true, tags:["flagship","stylish","fold"]},
-{name:"Xiaomi 18 Pro", brand:"xiaomi", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, fastCharge:true, tags:["flagship","photo"]},
-{name:"Xiaomi 18 Fold", brand:"xiaomi", priceTier:4, size:"fold", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:false, tags:["flagship","stylish","fold"]},
-{name:"Redmi K100 Pro", brand:"xiaomi", priceTier:3, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:2, gamingScore:3, ip68:false, fastCharge:true, enduranceBattery:true, tags:["gaming","flagship"]},
-{name:"Redmi Note 17", brand:"xiaomi", priceTier:1, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:1, gamingScore:1, ip68:false, tags:["value"]},
-{name:"Redmi Note 17 Pro", brand:"xiaomi", priceTier:2, size:"standard", display:"oled", refresh:120, ltpo:false, cameraScore:2, gamingScore:1, ip68:true, enduranceBattery:true, tags:["value","photo"]},
-{name:"POCO C95 Pro", brand:"xiaomi", priceTier:0, size:"standard", display:"ips", refresh:90, ltpo:false, cameraScore:0, gamingScore:1, ip68:false, enduranceBattery:true, tags:["value"]},
-{name:"Vivo X500", brand:"vivo", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
-{name:"Vivo X500 Pro", brand:"vivo", priceTier:3, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
-{name:"Vivo X500 Pro Max", brand:"vivo", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:3, ip68:true, enduranceBattery:true, tags:["flagship","photo"]},
-{name:"iQOO 16", brand:"vivo", priceTier:2, size:"standard", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, tags:["value","gaming"]},
-{name:"OPPO Find X10", brand:"oppo", priceTier:4, size:"standard", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, tags:["flagship","photo"]},
-{name:"Huawei Mate 90", brand:"huawei", priceTier:4, size:"large", display:"oled", refresh:120, ltpo:true, cameraScore:3, gamingScore:2, ip68:true, enduranceBattery:true, tags:["flagship","photo"]}
+{name:"RedMagic 10 Pro", brand:"gaming", priceTier:3, size:"large", display:"oled", refresh:144, ltpo:false, cameraScore:1, gamingScore:3, ip68:false, fastCharge:true, enduranceBattery:true, tags:["gaming","flagship"]},
+{name:"ASUS ROG Phone 9", brand:"gaming", priceTier:3, size:"large", display:"oled", refresh:165, ltpo:false, cameraScore:1, gamingScore:3, ip68:true, fastCharge:true, tags:["gaming","flagship"]},
+{name:"ASUS ROG Phone 9 Pro", brand:"gaming", priceTier:4, size:"large", display:"oled", refresh:165, ltpo:false, cameraScore:2, gamingScore:3, ip68:true, fastCharge:true, enduranceBattery:true, tags:["gaming","flagship"]}
 ];
 
 const USAGE_TAG = ["work","social","gaming","photo","allround"];
 
 function scorePhone(p){
   let s = 0;
-  const budget = answers[0], size = answers[1], display = answers[3], refresh = answers[4],
-        camera = answers[5], gaming = answers[6], protection = answers[7], usage = answers[8],
-        eyes = answers[9], battery = answers[10], brand = answers[11], memory = answers[12],
-        priority = answers[13], freq = answers[14];
+  const budget = answers[0], priority = answers[2], size = answers[3], screen = answers[4],
+        camera = answers[5], gaming = answers[6], protection = answers[7], battery = answers[8],
+        freq = answers[9];
 
-  // Бюджет — самый весомый фактор, отклонение сильно штрафуется
+  // Бюджет — самый весомый фактор
   if(budget !== null){
-    if(budget === 4){ s += p.priceTier * 0.6; }
-    else {
+    if(budget === 4){
+      s += p.priceTier >= 3 ? 3.5 : (p.priceTier <= 1 ? -4 : 0);
+      if(p.tags.includes("flagship")) s += 1.5;
+    } else {
       const diff = Math.abs(p.priceTier - budget);
-      s += Math.max(-12, 6 - diff * 4);
+      s += Math.max(-14, 7 - diff * 4.5);
     }
   }
-  // Размер
+  // Главный приоритет
+  if(priority === 0 && (p.tags.includes("allround") || p.longevitySupport)) s += 2.5;
+  if(priority === 1 && p.tags.includes("value")) s += 2.5;
+  if(priority === 2 && p.tags.includes("flagship")) s += 2.5;
+  if(priority === 3 && p.cameraScore >= 2) s += 2.5;
+  if(priority === 4) s += (p.size === "compact" ? 3.5 : -1.5);
+  if(priority === 5 && (p.tags.includes("stylish") || p.size === "fold")) s += 2.5;
+
+  // Форм-фактор / размер
   if(size !== null && size !== 4){
     const sizeMap = ["compact","standard","large","fold"];
-    if(p.size === sizeMap[size]) s += 3;
+    const target = sizeMap[size];
+    if(target === "fold") s += (p.size === "fold" ? 8 : -7);
+    else if(p.size === "fold") s -= 4;
+    else if(p.size === target) s += 3.5;
+    else if(target === "compact" && p.size === "large") s -= 2.5;
+    else if(target === "large" && p.size === "compact") s -= 1.5;
   }
-  // Дисплей
-  if(display === 0 && p.display === "oled") s += 1;
-  if(display === 1 && p.display === "ips") s += 2;
-  // Частота обновления
-  if(refresh !== null){
-    if(refresh === 0 && p.refresh <= 60) s += 1;
-    if(refresh === 1 && p.refresh >= 90 && p.refresh < 120) s += 1;
-    if(refresh === 2 && p.refresh >= 120) s += 1;
-    if(refresh === 3 && p.ltpo) s += 2;
-  }
+  // Экран и комфорт для глаз
+  if(screen === 0) s += (p.display === "oled" && p.refresh >= 120 ? 2 : (p.display === "oled" ? 1 : -1.5));
+  if(screen === 1) s += (p.ltpo ? 2.5 : (p.refresh >= 120 ? 1 : -0.5));
+  if(screen === 2) s += (p.display === "ips" ? 3.5 : (p.pwmSafe ? 3 : -1));
+
   // Камера
-  if(camera === 0) s += p.cameraScore * 2.5;
+  if(camera === 0) s += p.cameraScore * 2.6;
   else if(camera === 1) s += p.cameraScore * 1.2;
-  else if(camera === 2 && p.cameraScore <= 1) s += 1;
+  else if(camera === 2 && p.cameraScore <= 1) s += 0.8;
   else if(camera === 3 && p.cameraScore === 0) s += 0.5;
   // Игры
-  if(gaming === 0) s += p.gamingScore * 2.5;
-  else if(gaming === 1) s += p.gamingScore * 1;
-  else if(gaming === 2) s += p.gamingScore * 0.5;
+  if(gaming === 0) s += p.gamingScore * 2.6;
+  else if(gaming === 1) s += p.gamingScore * 1.2;
+  else if(gaming === 2 && p.gamingScore <= 1) s += 0.5;
   // Защита / прочность
-  if(protection === 0){ s += p.ip68 ? 2 : -1; }
-  if(protection === 1){ s += p.rugged ? 6 : -2; }
-  // Назначение
-  if(usage !== null && p.tags.includes(USAGE_TAG[usage])) s += 1.5;
-  // Чувствительность глаз
-  if(eyes === 0 && p.pwmSafe) s += 2;
+  if(protection === 0){ s += p.ip68 ? 2.5 : -1.5; }
+  if(protection === 1){ s += p.rugged ? 10 : -4; }
   // Батарея
-  if(battery === 0 && p.enduranceBattery) s += 2;
-  if(battery === 1 && p.fastCharge) s += 2;
-  if(battery === 2 && p.longevitySupport) s += 1;
-  // Память
-  if((memory === 2 || memory === 3) && p.priceTier >= 3) s += 0.5;
-  // Главный приоритет
-  if(priority === 0 && p.tags.includes("allround")) s += 2;
-  if(priority === 1 && p.tags.includes("value")) s += 2.5;
-  if(priority === 2 && p.tags.includes("flagship")) s += 2;
-  if(priority === 3 && p.cameraScore >= 2) s += 2;
-  if(priority === 4 && p.size === "compact") s += 2;
-  if(priority === 5 && p.tags.includes("stylish")) s += 2;
-  // Частота смены смартфона
+  if(battery === 0 && p.enduranceBattery) s += 2.5;
+  if(battery === 1 && p.fastCharge) s += 2.5;
+  // Срок службы
   if(freq === 0 && p.tags.includes("flagship")) s += 1;
-  if(freq === 2 && p.longevitySupport) s += 2;
-  if(freq === 3 && (p.rugged || p.tags.includes("value"))) s += 1;
+  if(freq === 2 && p.longevitySupport) s += 2.5;
 
   return s;
 }
 
 function buildResult(){
   // Жёсткий фильтр по платформе: iOS — только Apple, Android — все, кроме Apple
-  const platform = answers[11]; // 0=iOS, 1=Android, 2=без разницы
+  const platform = answers[1]; // 0=iOS, 1=Android, 2=без разницы
   let pool = PHONES;
   if(platform === 0) pool = PHONES.filter(p => p.brand === 'apple');
   else if(platform === 1) pool = PHONES.filter(p => p.brand !== 'apple');
@@ -2062,24 +2234,60 @@ function buildResult(){
   };
   const reasonFor = (p) => {
     const bits = [];
-    if(p.cameraScore >= 2) bits.push("сильная камера");
-    if(p.gamingScore >= 2) bits.push("подходит для игр");
-    if(p.rugged) bits.push("защищённый корпус для экстремальных условий");
-    else if(p.ip68) bits.push("защита от воды и пыли IP68");
-    if(p.enduranceBattery) bits.push("ёмкая батарея");
-    if(p.fastCharge) bits.push("быстрая зарядка");
-    if(p.ltpo) bits.push("плавный адаптивный экран");
-    if(p.longevitySupport) bits.push("долгая поддержка обновлений");
-    if(p.pwmSafe) bits.push("безопасен для уставших глаз");
-    if(p.tags.includes("stylish")) bits.push("запоминающийся дизайн");
-    if(bits.length === 0) bits.push("сбалансированные характеристики за свою цену");
+    const pushUnique = (txt) => { if(!bits.includes(txt)) bits.push(txt); };
+    // Сначала подсвечиваем то, что пользователь сам отметил как важное
+    if(answers[7] === 1 && p.rugged) pushUnique("бронированный корпус для экстремальных условий");
+    if(answers[3] === 3 && p.size === "fold") pushUnique("складной форм-фактор");
+    if((answers[3] === 0 || answers[2] === 4) && p.size === "compact") pushUnique("удобный компактный размер");
+    if(answers[4] === 2 && (p.pwmSafe || p.display === "ips")) pushUnique("комфортный для глаз экран без мерцания");
+    if((answers[5] === 0 || answers[2] === 3) && p.cameraScore >= 2) pushUnique("сильная камера");
+    if(answers[6] === 0 && p.gamingScore >= 2) pushUnique("мощное железо для игр");
+    if(answers[8] === 0 && p.enduranceBattery) pushUnique("ёмкая батарея на 1.5–2 дня");
+    if(answers[8] === 1 && p.fastCharge) pushUnique("очень быстрая зарядка");
+    if(answers[7] === 0 && p.ip68) pushUnique("полная влагозащита IP68");
+    if(answers[9] === 2 && p.longevitySupport) pushUnique("долгая поддержка обновлений");
+    // Добираем сильные стороны модели, если меньше 3
+    const hasLike = (kw) => bits.some(b => b.includes(kw));
+    if(p.cameraScore >= 2 && !hasLike("камер")) pushUnique("сильная камера");
+    if(p.gamingScore >= 2 && !hasLike("игр")) pushUnique("подходит для игр");
+    if(p.rugged && !hasLike("корпус")) pushUnique("защищённый корпус");
+    else if(p.ip68 && !hasLike("IP68")) pushUnique("защита IP68");
+    if(p.enduranceBattery && !hasLike("батар")) pushUnique("ёмкая батарея");
+    if(p.fastCharge && !hasLike("зарядк")) pushUnique("быстрая зарядка");
+    if(p.ltpo && !hasLike("экран")) pushUnique("плавный адаптивный экран LTPO");
+    if(p.longevitySupport && !hasLike("обновлен")) pushUnique("долгая поддержка обновлений");
+    if(p.pwmSafe && !hasLike("глаз")) pushUnique("безопасен для уставших глаз");
+    if(p.tags.includes("stylish")) pushUnique("запоминающийся дизайн");
+    if(bits.length === 0) pushUnique("сбалансированные характеристики за свою цену");
     return "Подходит по твоим ответам: " + bits.slice(0,3).join(", ") + ".";
   };
+
+  const specsFor = (p) => {
+    const s = [];
+    if(p.size === "compact") s.push("Компакт");
+    if(p.size === "fold") s.push("Складной");
+    if(p.rugged) s.push("Броня");
+    s.push(p.display === "oled" ? `OLED ${p.refresh} Гц` : `IPS ${p.refresh} Гц`);
+    if(p.ltpo) s.push("LTPO");
+    if(p.ip68) s.push("IP68");
+    if(p.fastCharge) s.push("Быстрая зарядка");
+    else if(p.enduranceBattery) s.push("Автономность");
+    if(p.pwmSafe) s.push("Без ШИМ");
+    return s.slice(0, 4);
+  };
+  const pcts = computeMatchPcts(picked.map(p => scored.find(x => x.phone === p)?.score ?? 0));
 
   return {
     ok: true,
     summary: "По твоим ответам мы сопоставили бюджет, характеристики и приоритеты со всей базой моделей 2026 года — вот три, что подошли лучше всего.",
-    items: picked.map(p => ({ name: p.name, tagline: taglineFor(p), reason: reasonFor(p) }))
+    items: picked.map((p, idx) => ({
+      name: p.name,
+      tagline: taglineFor(p),
+      reason: reasonFor(p),
+      matchPct: pcts[idx] || 92,
+      priceLabel: (PRICE_LABELS.phone[p.priceTier] || ""),
+      specs: specsFor(p)
+    }))
   };
 }
 
@@ -2276,59 +2484,71 @@ function scoreLaptop(l){
 
   // Бюджет
   if(budget !== null){
-    if(budget === 4){ s += l.priceTier * 0.6; }
-    else {
+    if(budget === 4){
+      s += l.priceTier >= 3 ? 3.5 : (l.priceTier <= 1 ? -4 : 0);
+      if(l.tags.includes("flagship")) s += 1.5;
+    } else {
       const diff = Math.abs(l.priceTier - budget);
-      s += Math.max(-12, 6 - diff * 4);
+      s += Math.max(-14, 7 - diff * 4.5);
     }
   }
   // Размер экрана
   if(size !== null && size !== 3){
     const sizeMap = ["compact","standard","large"];
-    if(l.size === sizeMap[size]) s += 3;
+    const target = sizeMap[size];
+    if(l.size === target) s += 3.5;
+    else if(target === "compact" && l.size === "large") s -= 2.5;
+    else if(target === "large" && l.size === "compact") s -= 1.5;
   }
   // ОС
-  if(os === 0 && l.os === "windows") s += 1.5;
-  if(os === 1 && l.os === "macos") s += 6;
-  if(os === 3 && l.linuxFriendly) s += 3;
+  if(os === 0) s += (l.os === "windows" ? 3 : -6);
+  if(os === 1) s += (l.os === "macos" ? 10 : -8);
+  if(os === 3) s += (l.linuxFriendly ? 4.5 : -1);
   // Вес/мобильность
-  if(weight === 0 && l.lightweight) s += 3;
+  if(weight === 0) s += (l.lightweight ? 3.5 : -2);
   if(weight === 2 && l.lightweight) s -= 0.5;
   // Назначение
-  if(usage !== null && usage < LAPTOP_USAGE_TAG.length && l.tags.includes(LAPTOP_USAGE_TAG[usage])) s += 2;
+  if(usage !== null && usage < LAPTOP_USAGE_TAG.length){
+    if(l.tags.includes(LAPTOP_USAGE_TAG[usage])) s += 2;
+    if(usage === 3 && (l.creativeScore||0) >= 2) s += 1.5;
+    if(usage === 4 && (l.gamingScore||0) >= 2) s += 1.5;
+  }
   // Игры
-  if(gaming === 0) s += (l.gamingScore||0) * 2.5;
+  if(gaming === 0) s += (l.gamingScore||0) * 2.6;
   else if(gaming === 1) s += (l.gamingScore||0) * 1.2;
   else if(gaming === 2) s += (l.gamingScore||0) * 0.5;
   else if(gaming === 3 && (l.gamingScore||0) === 0) s += 0.5;
   // Цветопередача / творчество
-  if(color === 0) s += (l.creativeScore||0) * 2.5;
-  else if(color === 1) s += (l.creativeScore||0) * 1;
+  if(color === 0) s += (l.creativeScore||0) * 2.6;
+  else if(color === 1) s += (l.creativeScore||0) * 1.1;
   // Батарея
-  if(battery === 0 && l.enduranceBattery) s += 2;
+  if(battery === 0 && l.enduranceBattery) s += 2.5;
   if(battery === 2 && l.fastCharge) s += 2;
-  // Память/накопитель — косвенно поощряем более высокий ценовой уровень при больших запросах
-  if(ram === 2 && l.priceTier >= 2) s += 1;
-  if((storage === 2) && l.priceTier >= 2) s += 0.5;
+  // Память/накопитель
+  if(ram === 2){
+    if(l.priceTier >= 2) s += 1;
+    else if(l.priceTier === 0) s -= 1.5;
+  }
+  if(storage === 2 && l.priceTier >= 2) s += 0.8;
   // Видеокарта
-  if(gpu === 0){ s += l.discreteGPU ? 3 : -2; }
-  if(gpu === 1 && l.discreteGPU) s += 1;
-  if(gpu === 2 && !l.discreteGPU) s += 0.5;
+  if(gpu === 0){ s += l.discreteGPU ? 5 : -5; }
+  if(gpu === 1 && l.discreteGPU) s += 1.5;
+  if(gpu === 2 && !l.discreteGPU) s += 1;
   // Бренд
-  if(brand !== null && brand < LAPTOP_BRAND_BY_ANSWER.length && l.brand === LAPTOP_BRAND_BY_ANSWER[brand]) s += 6;
+  if(brand !== null && brand < LAPTOP_BRAND_BY_ANSWER.length && l.brand === LAPTOP_BRAND_BY_ANSWER[brand]) s += 7;
   // Прочность
   if(durability === 0 && l.durable) s += 2.5;
   // Главный приоритет
   if(priority === 0 && l.tags.includes("work")) s += 2;
   if(priority === 1 && l.tags.includes("value")) s += 2.5;
-  if(priority === 2 && l.tags.includes("flagship")) s += 2;
-  if(priority === 3 && l.lightweight) s += 2;
-  if(priority === 4 && (l.creativeScore||0) >= 2) s += 2;
-  if(priority === 5 && (l.gamingScore||0) >= 2) s += 2;
+  if(priority === 2 && l.tags.includes("flagship")) s += 2.5;
+  if(priority === 3) s += (l.lightweight ? 3 : -1);
+  if(priority === 4 && (l.creativeScore||0) >= 2) s += 2.5;
+  if(priority === 5 && (l.gamingScore||0) >= 2) s += 2.5;
   // Частота смены
   if(freq === 0 && l.tags.includes("flagship")) s += 1;
-  if(freq === 2 && l.durable) s += 2;
-  if(freq === 3 && l.tags.includes("value")) s += 1;
+  if(freq === 2 && l.durable) s += 2.5;
+  if(freq === 3 && l.tags.includes("value")) s += 1.5;
 
   return s;
 }
@@ -2365,22 +2585,51 @@ function buildResultLaptop(){
   };
   const reasonFor = (l) => {
     const bits = [];
-    if(l.lightweight) bits.push("лёгкий и удобно носить с собой");
-    if(l.durable) bits.push("прочный корпус для поездок");
-    if((l.gamingScore||0) >= 2) bits.push("тянет требовательные игры");
-    if((l.creativeScore||0) >= 2) bits.push("подходит для дизайна и монтажа");
-    if(l.discreteGPU) bits.push("есть дискретная видеокарта");
-    if(l.enduranceBattery) bits.push("долго держит заряд");
-    if(l.fastCharge) bits.push("быстро заряжается");
-    if(l.linuxFriendly) bits.push("дружит с Linux");
-    if(bits.length === 0) bits.push("сбалансированные характеристики за свою цену");
+    const pushUnique = (txt) => { if(!bits.includes(txt)) bits.push(txt); };
+    const hasLike = (kw) => bits.some(b => b.includes(kw));
+    if((answers[3] === 0 || answers[13] === 3) && l.lightweight) pushUnique("лёгкий и удобно носить с собой");
+    if(answers[2] === 3 && l.linuxFriendly) pushUnique("отлично дружит с Linux");
+    if(answers[10] === 0 && l.discreteGPU) pushUnique("есть дискретная видеокарта");
+    if((answers[5] === 0 || answers[13] === 5) && (l.gamingScore||0) >= 2) pushUnique("тянет требовательные игры");
+    if((answers[6] === 0 || answers[13] === 4) && (l.creativeScore||0) >= 2) pushUnique("подходит для дизайна и монтажа");
+    if(answers[7] === 0 && l.enduranceBattery) pushUnique("долго держит заряд");
+    if(answers[12] === 0 && l.durable) pushUnique("прочный корпус для поездок");
+    if(l.lightweight && !hasLike("лёгкий")) pushUnique("лёгкий и удобно носить с собой");
+    if(l.durable && !hasLike("корпус")) pushUnique("прочный корпус");
+    if((l.gamingScore||0) >= 2 && !hasLike("игр")) pushUnique("тянет требовательные игры");
+    if((l.creativeScore||0) >= 2 && !hasLike("дизайн")) pushUnique("подходит для дизайна и монтажа");
+    if(l.discreteGPU && !hasLike("видеокарт")) pushUnique("дискретная видеокарта");
+    if(l.enduranceBattery && !hasLike("заряд")) pushUnique("долго держит заряд");
+    if(l.fastCharge && !hasLike("заряж")) pushUnique("быстро заряжается");
+    if(l.linuxFriendly && !hasLike("Linux")) pushUnique("дружит с Linux");
+    if(bits.length === 0) pushUnique("сбалансированные характеристики за свою цену");
     return "Подходит по твоим ответам: " + bits.slice(0,3).join(", ") + ".";
   };
+
+  const specsFor = (l) => {
+    const s = [];
+    s.push(l.os === "macos" ? "macOS" : "Windows");
+    if(l.size === "compact") s.push("13–14\"");
+    if(l.discreteGPU) s.push("Дискретная GPU");
+    if(l.lightweight) s.push("Лёгкий");
+    if(l.enduranceBattery) s.push("Автономность");
+    if(l.linuxFriendly) s.push("Linux OK");
+    else if(l.durable) s.push("Прочный");
+    return s.slice(0, 4);
+  };
+  const pcts = computeMatchPcts(picked.map(l => scored.find(x => x.laptop === l)?.score ?? 0));
 
   return {
     ok: true,
     summary: "По твоим ответам мы сопоставили бюджет, задачи и приоритеты со всей базой ноутбуков 2026 года — вот три, что подошли лучше всего.",
-    items: picked.map(l => ({ name: l.name, tagline: taglineFor(l), reason: reasonFor(l) }))
+    items: picked.map((l, idx) => ({
+      name: l.name,
+      tagline: taglineFor(l),
+      reason: reasonFor(l),
+      matchPct: pcts[idx] || 92,
+      priceLabel: (PRICE_LABELS.laptop[l.priceTier] || ""),
+      specs: specsFor(l)
+    }))
   };
 }
 
@@ -2452,7 +2701,13 @@ const TABLETS = [
 {name:"LUNNEN Lite 10", brand:"other", priceTier:0, size:"standard", os:"android", lightweight:true, gamingScore:0, creativeScore:0, tags:["value","study"]},
 {name:"Honor Pad X7", brand:"honor", priceTier:0, size:"standard", os:"android", lightweight:true, gamingScore:0, creativeScore:0, tags:["value","media"]},
 {name:"TCL NxtPaper 11", brand:"other", priceTier:1, size:"standard", os:"android", stylusSupport:true, lightweight:true, gamingScore:0, creativeScore:1, tags:["value","study","media"]},
-{name:"Huawei MatePad 11.5\"S", brand:"huawei", priceTier:2, size:"large", os:"android", stylusSupport:true, keyboardSupport:true, lightweight:true, gamingScore:1, creativeScore:2, tags:["work","study"]}
+{name:"Huawei MatePad 11.5\"S", brand:"huawei", priceTier:2, size:"large", os:"android", stylusSupport:true, keyboardSupport:true, lightweight:true, gamingScore:1, creativeScore:2, tags:["work","study"]},
+{name:"iPad (11-го поколения)", brand:"apple", priceTier:1, size:"standard", os:"ipados", stylusSupport:true, lightweight:true, gamingScore:2, creativeScore:1, tags:["value","study","media"]},
+{name:"iPad Air 13\" (M3)", brand:"apple", priceTier:3, size:"large", os:"ipados", stylusSupport:true, keyboardSupport:true, lightweight:true, gamingScore:2, creativeScore:3, tags:["work","creative","allround"]},
+{name:"Samsung Galaxy Tab S10 FE", brand:"samsung", priceTier:1, size:"standard", os:"android", stylusSupport:true, lightweight:true, durable:true, gamingScore:1, creativeScore:2, tags:["value","study","creative"]},
+{name:"Xiaomi Pad 7S Pro", brand:"xiaomi", priceTier:2, size:"large", os:"android", stylusSupport:true, keyboardSupport:true, lightweight:true, gamingScore:3, creativeScore:2, tags:["gaming","work","creative"]},
+{name:"Lenovo Yoga Tab Plus", brand:"lenovo", priceTier:2, size:"large", os:"android", stylusSupport:true, keyboardSupport:true, gamingScore:2, creativeScore:2, tags:["work","media","creative"]},
+{name:"Huawei MatePad Pro 13.2\"", brand:"huawei", priceTier:3, size:"large", os:"android", stylusSupport:true, keyboardSupport:true, lightweight:true, gamingScore:2, creativeScore:3, tags:["flagship","creative","work"]}
 ];
 
 const TABLET_BRAND_BY_ANSWER = ["apple","samsung","xiaomi","lenovo","huawei","honor","other"];
@@ -2465,40 +2720,51 @@ function scoreTablet(t){
         weight = answers[12], priority = answers[13], freq = answers[14];
 
   if(budget !== null){
-    if(budget === 4){ s += t.priceTier * 0.6; }
-    else { const diff = Math.abs(t.priceTier - budget); s += Math.max(-12, 6 - diff * 4); }
+    if(budget === 4){
+      s += t.priceTier >= 3 ? 3.5 : (t.priceTier <= 1 ? -4 : 0);
+      if(t.tags.includes("flagship")) s += 1.5;
+    } else {
+      const diff = Math.abs(t.priceTier - budget);
+      s += Math.max(-14, 7 - diff * 4.5);
+    }
   }
   if(size !== null && size !== 3){
     const sizeMap = ["compact","standard","large"];
-    if(t.size === sizeMap[size]) s += 3;
+    const target = sizeMap[size];
+    if(t.size === target) s += 3.5;
+    else if(target === "compact" && t.size === "large") s -= 2.5;
+    else if(target === "large" && t.size === "compact") s -= 1.5;
   }
-  if(os === 0 && t.os === "ipados") s += 6;
-  if(os === 1 && t.os === "android") s += 2;
-  if(os === 2 && t.os === "windows") s += 6;
+  if(os === 0) s += (t.os === "ipados" ? 9 : -7);
+  if(os === 1) s += (t.os === "android" ? 4 : -4);
+  if(os === 2) s += (t.os === "windows" ? 9 : -7);
   const usageTagMap = ["study","work","creative","media","gaming","allround"];
-  if(usage !== null && usage < usageTagMap.length && t.tags.includes(usageTagMap[usage])) s += 2;
-  if(stylus === 0){ s += t.stylusSupport ? 3 : -2; }
-  if(stylus === 1 && t.stylusSupport) s += 1;
-  if(keyboard === 0){ s += t.keyboardSupport ? 3 : -1; }
-  if(gaming === 0) s += (t.gamingScore||0) * 2.5;
+  if(usage !== null && usage < usageTagMap.length){
+    if(t.tags.includes(usageTagMap[usage])) s += 2;
+    if(usage === 2 && (t.creativeScore||0) >= 2) s += 1.5;
+    if(usage === 4 && (t.gamingScore||0) >= 2) s += 1.5;
+  }
+  if(stylus === 0){ s += t.stylusSupport ? 4.5 : -3; }
+  if(stylus === 1 && t.stylusSupport) s += 1.5;
+  if(keyboard === 0){ s += t.keyboardSupport ? 4 : -2.5; }
+  if(gaming === 0) s += (t.gamingScore||0) * 2.6;
   else if(gaming === 1) s += (t.gamingScore||0) * 1.2;
   else if(gaming === 2) s += (t.gamingScore||0) * 0.6;
-  // display/refresh не завязаны жёстко на конкретные поля БД — учитываем через creative/gaming как прокси
-  if(refresh === 2) s += (t.gamingScore||0) * 0.5;
+  if(refresh === 2) s += (t.gamingScore||0) * 0.6;
   if(battery === 0 && t.lightweight) s += 1;
-  if(memory === 2 && t.priceTier >= 2) s += 0.5;
-  if(memory === 3 && t.priceTier >= 3) s += 0.5;
-  if(brand !== null && brand < TABLET_BRAND_BY_ANSWER.length && t.brand === TABLET_BRAND_BY_ANSWER[brand]) s += 6;
+  if(memory === 2 && t.priceTier >= 2) s += 0.8;
+  if(memory === 3 && t.priceTier >= 3) s += 0.8;
+  if(brand !== null && brand < TABLET_BRAND_BY_ANSWER.length && t.brand === TABLET_BRAND_BY_ANSWER[brand]) s += 7;
   if(weight === 0 && t.lightweight) s += 2.5;
   if(priority === 0 && t.tags.includes("study")) s += 2;
   if(priority === 1 && t.tags.includes("work")) s += 2;
-  if(priority === 2 && t.keyboardSupport) s += 2;
+  if(priority === 2 && t.keyboardSupport) s += 2.5;
   if(priority === 3 && t.tags.includes("media")) s += 2;
-  if(priority === 4 && (t.creativeScore||0) >= 2) s += 2;
+  if(priority === 4 && (t.creativeScore||0) >= 2) s += 2.5;
   if(priority === 5 && t.tags.includes("value")) s += 2.5;
   if(freq === 0 && t.tags.includes("flagship")) s += 1;
-  if(freq === 2 && t.durable) s += 2;
-  if(freq === 3 && t.tags.includes("value")) s += 1;
+  if(freq === 2 && t.durable) s += 2.5;
+  if(freq === 3 && t.tags.includes("value")) s += 1.5;
 
   return s;
 }
@@ -2532,19 +2798,44 @@ function buildResultTablet(){
   };
   const reasonFor = (t) => {
     const bits = [];
-    if(t.stylusSupport) bits.push("поддерживает стилус для заметок и рисования");
-    if(t.keyboardSupport) bits.push("есть клавиатура для полноценной работы");
-    if((t.gamingScore||0) >= 2) bits.push("тянет требовательные игры");
-    if((t.creativeScore||0) >= 2) bits.push("подходит для творческих задач");
-    if(t.lightweight) bits.push("лёгкий и удобно носить с собой");
-    if(t.durable) bits.push("качественная сборка");
-    if(bits.length === 0) bits.push("сбалансированные характеристики за свою цену");
+    const pushUnique = (txt) => { if(!bits.includes(txt)) bits.push(txt); };
+    const hasLike = (kw) => bits.some(b => b.includes(kw));
+    if(answers[4] === 0 && t.stylusSupport) pushUnique("поддерживает стилус для заметок и рисования");
+    if((answers[5] === 0 || answers[13] === 2) && t.keyboardSupport) pushUnique("есть клавиатура для полноценной работы");
+    if((answers[6] === 0 || answers[3] === 4) && (t.gamingScore||0) >= 2) pushUnique("тянет требовательные игры");
+    if((answers[3] === 2 || answers[13] === 4) && (t.creativeScore||0) >= 2) pushUnique("подходит для творческих задач");
+    if(answers[12] === 0 && t.lightweight) pushUnique("лёгкий и удобно носить с собой");
+    if(t.stylusSupport && !hasLike("стилус")) pushUnique("поддерживает стилус");
+    if(t.keyboardSupport && !hasLike("клавиатур")) pushUnique("поддержка клавиатуры");
+    if((t.gamingScore||0) >= 2 && !hasLike("игр")) pushUnique("тянет требовательные игры");
+    if((t.creativeScore||0) >= 2 && !hasLike("творчес")) pushUnique("подходит для творчества");
+    if(t.lightweight && !hasLike("лёгкий")) pushUnique("лёгкий и удобный в дороге");
+    if(t.durable && !hasLike("сборк")) pushUnique("качественная сборка");
+    if(bits.length === 0) pushUnique("сбалансированные характеристики за свою цену");
     return "Подходит по твоим ответам: " + bits.slice(0,3).join(", ") + ".";
   };
+  const specsFor = (t) => {
+    const s = [];
+    s.push(t.os === "ipados" ? "iPadOS" : (t.os === "windows" ? "Windows" : "Android"));
+    if(t.stylusSupport) s.push("Стилус");
+    if(t.keyboardSupport) s.push("Клавиатура");
+    if((t.gamingScore||0) >= 2) s.push("Для игр");
+    else if(t.lightweight) s.push("Лёгкий");
+    return s.slice(0, 4);
+  };
+  const pcts = computeMatchPcts(picked.map(t => scored.find(x => x.tablet === t)?.score ?? 0));
+
   return {
     ok: true,
     summary: "По твоим ответам мы сопоставили бюджет, задачи и приоритеты со всей базой планшетов лета 2026 года — вот три, что подошли лучше всего.",
-    items: picked.map(t => ({ name: t.name, tagline: taglineFor(t), reason: reasonFor(t) }))
+    items: picked.map((t, idx) => ({
+      name: t.name,
+      tagline: taglineFor(t),
+      reason: reasonFor(t),
+      matchPct: pcts[idx] || 92,
+      priceLabel: (PRICE_LABELS.tablet[t.priceTier] || ""),
+      specs: specsFor(t)
+    }))
   };
 }
 
@@ -2603,7 +2894,11 @@ const TVBOXES = [
 {name:"МТС ТВ Приставка", brand:"other", priceTier:1, formFactor:"box", platform:"googletv", hdr:true, wifi6:false, lan:true, voiceRemote:true, smartHome:false, gamingScore:0, tags:["value","iptv"]},
 {name:"T95 Super", brand:"other", priceTier:0, formFactor:"box", platform:"googletv", hdr:true, wifi6:true, lan:true, voiceRemote:false, gamingScore:1, tags:["value","iptv"]},
 {name:"WeChip W2", brand:"other", priceTier:0, formFactor:"box", platform:"googletv", hdr:true, wifi6:false, lan:true, voiceRemote:false, gamingScore:0, tags:["value"]},
-{name:"Formuler Z8 Pro", brand:"other", priceTier:3, formFactor:"box", platform:"googletv", hdr:true, wifi6:true, lan:true, voiceRemote:false, gamingScore:1, tags:["flagship","iptv"]}
+{name:"Formuler Z8 Pro", brand:"other", priceTier:3, formFactor:"box", platform:"googletv", hdr:true, wifi6:true, lan:true, voiceRemote:false, gamingScore:1, tags:["flagship","iptv"]},
+{name:"Google TV Streamer (4K)", brand:"other", priceTier:3, formFactor:"box", platform:"googletv", hdr:true, wifi6:true, lan:true, voiceRemote:true, smartHome:true, gamingScore:1, tags:["flagship","media","smarthome"]},
+{name:"Xiaomi TV Stick 4K (2nd Gen)", brand:"xiaomi", priceTier:1, formFactor:"stick", platform:"googletv", hdr:true, wifi6:true, lan:false, voiceRemote:true, gamingScore:1, tags:["value","media"]},
+{name:"UGOOS AM8 Pro", brand:"ugoos", priceTier:4, formFactor:"box", platform:"googletv", hdr:true, wifi6:true, lan:true, voiceRemote:true, gamingScore:2, tags:["flagship","media","iptv"]},
+{name:"RockTek G2", brand:"other", priceTier:2, formFactor:"box", platform:"googletv", hdr:true, wifi6:true, lan:true, voiceRemote:true, gamingScore:1, tags:["media","iptv"]}
 ];
 
 const TVBOX_BRAND_BY_ANSWER = ["xiaomi","apple","yandex","sber","ugoos"];
@@ -2616,31 +2911,36 @@ function scoreTVBox(b){
         storage = answers[12], priority = answers[13], freq = answers[14];
 
   if(budget !== null){
-    if(budget === 4){ s += b.priceTier * 0.6; }
-    else { const diff = Math.abs(b.priceTier - budget); s += Math.max(-12, 6 - diff * 4); }
+    if(budget === 4){
+      s += b.priceTier >= 3 ? 3.5 : (b.priceTier <= 1 ? -4 : 0);
+      if(b.tags.includes("flagship")) s += 1.5;
+    } else {
+      const diff = Math.abs(b.priceTier - budget);
+      s += Math.max(-14, 7 - diff * 4.5);
+    }
   }
-  if(platform === 0 && b.platform === "googletv") s += 3;
-  if(platform === 1 && b.platform === "yandex") s += 6;
-  if(platform === 2 && b.platform === "appletv") s += 6;
+  if(platform === 0) s += (b.platform === "googletv" ? 4 : -4);
+  if(platform === 1) s += (b.platform === "yandex" ? 9 : -7);
+  if(platform === 2) s += (b.platform === "appletv" ? 9 : -7);
   const usageTagMap = ["media","iptv","gaming","smarthome"];
   if(usage !== null && usage < usageTagMap.length && b.tags.includes(usageTagMap[usage])) s += 2;
-  if(video === 0){ s += b.hdr ? 2.5 : -1.5; }
-  if(hdrAns === 0){ s += b.hdr ? 2 : -1; }
-  if(network === 0){ s += (b.wifi6 || b.lan) ? 2.5 : -1; }
-  if(voice === 0){ s += b.voiceRemote ? 2 : -1; }
+  if(video === 0){ s += b.hdr ? 2.5 : -2; }
+  if(hdrAns === 0){ s += b.hdr ? 2 : -1.5; }
+  if(network === 0){ s += (b.wifi6 || b.lan) ? 2.5 : -1.5; }
+  if(voice === 0){ s += b.voiceRemote ? 2.5 : -1.5; }
   if(gaming === 0) s += (b.gamingScore||0) * 3;
   else if(gaming === 1) s += (b.gamingScore||0) * 1.2;
-  if(smartHomeAns === 0){ s += b.smartHome ? 3 : -1; }
-  if(form === 0 && b.formFactor === "stick") s += 3;
-  if(form === 1 && b.formFactor === "box") s += 1.5;
-  if(brand !== null && brand < TVBOX_BRAND_BY_ANSWER.length && b.brand === TVBOX_BRAND_BY_ANSWER[brand]) s += 6;
-  if(storage === 2 && b.priceTier >= 2) s += 0.5;
+  if(smartHomeAns === 0){ s += b.smartHome ? 3.5 : -1.5; }
+  if(form === 0) s += (b.formFactor === "stick" ? 4 : -3);
+  if(form === 1) s += (b.formFactor === "box" ? 2 : -1);
+  if(brand !== null && brand < TVBOX_BRAND_BY_ANSWER.length && b.brand === TVBOX_BRAND_BY_ANSWER[brand]) s += 7;
+  if(storage === 2 && b.priceTier >= 2) s += 0.8;
   if(priority === 0 && b.tags.includes("value")) s += 2.5;
-  if(priority === 2 && (b.gamingScore||0) >= 2) s += 2;
-  if(priority === 3 && b.smartHome) s += 2;
-  if(priority === 4 && b.tags.includes("flagship")) s += 2;
-  if(freq === 2 && b.tags.includes("flagship")) s += 1;
-  if(freq === 3 && b.tags.includes("value")) s += 1;
+  if(priority === 2 && (b.gamingScore||0) >= 2) s += 2.5;
+  if(priority === 3 && b.smartHome) s += 2.5;
+  if(priority === 4 && b.tags.includes("flagship")) s += 2.5;
+  if(freq === 2 && b.tags.includes("flagship")) s += 1.5;
+  if(freq === 3 && b.tags.includes("value")) s += 1.5;
 
   return s;
 }
@@ -2652,9 +2952,9 @@ function buildResultTVBox(){
   const seenBrand = new Set();
   for(const item of scored){
     if(picked.length >= 3) break;
-    if(!brandChosen && seenBrand.has(item.box.brand)) continue;
+    if(!brandChosen && item.box.brand !== "other" && seenBrand.has(item.box.brand)) continue;
     picked.push(item.box);
-    seenBrand.add(item.box.brand);
+    if(item.box.brand !== "other") seenBrand.add(item.box.brand);
   }
   if(picked.length < 3){
     for(const item of scored){
@@ -2671,19 +2971,46 @@ function buildResultTVBox(){
   };
   const reasonFor = (b) => {
     const bits = [];
-    if(b.hdr) bits.push("поддержка 4K HDR");
-    if(b.wifi6) bits.push("быстрый Wi-Fi 6");
-    if(b.lan) bits.push("есть порт Ethernet");
-    if(b.voiceRemote) bits.push("голосовой пульт");
-    if(b.smartHome) bits.push("управляет умным домом");
-    if((b.gamingScore||0) >= 2) bits.push("тянет игры через облако/эмуляторы");
-    if(bits.length === 0) bits.push("сбалансированные характеристики за свою цену");
+    const pushUnique = (txt) => { if(!bits.includes(txt)) bits.push(txt); };
+    const hasLike = (kw) => bits.some(x => x.includes(kw));
+    if(answers[10] === 0 && b.formFactor === "stick") pushUnique("компактный HDMI-стик");
+    if((answers[3] === 0 || answers[4] === 0) && b.hdr) pushUnique("поддержка 4K HDR");
+    if(answers[6] === 0 && b.wifi6) pushUnique("быстрый Wi-Fi 6");
+    if(answers[6] === 0 && b.lan) pushUnique("есть порт Ethernet");
+    if(answers[7] === 0 && b.voiceRemote) pushUnique("удобный голосовой пульт");
+    if(answers[9] === 0 && b.smartHome) pushUnique("управляет умным домом");
+    if(answers[8] === 0 && (b.gamingScore||0) >= 2) pushUnique("тянет игры через облако/эмуляторы");
+    if(b.hdr && !hasLike("HDR")) pushUnique("поддержка 4K HDR");
+    if(b.wifi6 && !hasLike("Wi-Fi")) pushUnique("быстрый Wi-Fi 6");
+    if(b.lan && !hasLike("Ethernet")) pushUnique("порт Ethernet");
+    if(b.voiceRemote && !hasLike("пульт")) pushUnique("голосовой пульт");
+    if(b.smartHome && !hasLike("дом")) pushUnique("управляет умным домом");
+    if((b.gamingScore||0) >= 2 && !hasLike("игр")) pushUnique("тянет игры");
+    if(bits.length === 0) pushUnique("сбалансированные характеристики за свою цену");
     return "Подходит по твоим ответам: " + bits.slice(0,3).join(", ") + ".";
   };
+  const specsFor = (b) => {
+    const s = [];
+    s.push(b.formFactor === "stick" ? "Стик" : "Приставка");
+    if(b.hdr) s.push("4K HDR");
+    if(b.wifi6) s.push("Wi-Fi 6");
+    if(b.lan) s.push("Ethernet");
+    if(b.voiceRemote && s.length < 4) s.push("Голосовой пульт");
+    return s.slice(0, 4);
+  };
+  const pcts = computeMatchPcts(picked.map(b => scored.find(x => x.box === b)?.score ?? 0));
+
   return {
     ok: true,
     summary: "По твоим ответам мы сопоставили бюджет, задачи и приоритеты со всей базой ТВ-приставок лета 2026 года — вот три, что подошли лучше всего.",
-    items: picked.map(b => ({ name: b.name, tagline: taglineFor(b), reason: reasonFor(b) }))
+    items: picked.map((b, idx) => ({
+      name: b.name,
+      tagline: taglineFor(b),
+      reason: reasonFor(b),
+      matchPct: pcts[idx] || 92,
+      priceLabel: (PRICE_LABELS.tvbox[b.priceTier] || ""),
+      specs: specsFor(b)
+    }))
   };
 }
 
@@ -2713,13 +3040,46 @@ function beginAnalysis(){
   setTimeout(()=>{
     clearInterval(interval);
     bar.style.width='100%';
-    setTimeout(()=> show('view-gate'), 400);
+    setTimeout(()=> prepareGate(), 400);
   }, 2200);
+}
+
+function isAlreadySubscribed(){
+  try{ return localStorage.getItem(CONFIG.SUB_STORAGE_KEY) === '1'; }catch(e){ return false; }
+}
+
+function prepareGate(){
+  saveSessionState('gate');
+  const res = aiResultCache || resolveBuildResult();
+  const top = res.items && res.items[0];
+  if(top){
+    document.getElementById('gateMatchPill').textContent = `№1 • ${top.matchPct || 96}% совпадение`;
+    document.getElementById('gateBudgetPill').textContent = top.priceLabel || 'Под твой бюджет';
+    document.getElementById('gateBlurName').textContent = top.name;
+    const chipsEl = document.getElementById('gateBlurChips');
+    if(chipsEl && top.specs && top.specs.length){
+      chipsEl.innerHTML = top.specs.slice(0,3).map(s=>`<span>${escapeHtml(s)}</span>`).join('');
+    }
+  }
+  const subscribed = isAlreadySubscribed();
+  document.getElementById('returningBanner').classList.toggle('hidden', !subscribed);
+  const getBtn = document.getElementById('getResultBtn');
+  if(subscribed){
+    getBtn.classList.remove('hidden');
+    getBtn.textContent = 'Открыть мою подборку →';
+    document.getElementById('subHint').textContent = 'Спасибо, что с нами! Можешь сразу открыть результат';
+  } else {
+    getBtn.classList.add('hidden');
+    getBtn.textContent = 'Я подписался! Получить результат';
+    document.getElementById('subHint').textContent = 'Кнопка получения результата появится здесь после перехода в канал';
+  }
+  show('view-gate');
 }
 
 function onSubscribeClicked(){
   trackEvent('subscribe-click-' + category);
-  window.open('https://telegram.me/pshenichny_Tech', '_blank', 'noopener');
+  saveSessionState('gate');
+  window.open(CONFIG.TELEGRAM_URL, '_blank', 'noopener');
   document.getElementById('getResultBtn').classList.remove('hidden');
   document.getElementById('subHint').textContent = 'Если уже подписан — жми кнопку ниже';
 }
@@ -2748,38 +3108,175 @@ function fireConfetti(){
 
 function verifySub(){
   trackEvent('get-result-click-' + category);
-  show('view-verifying');
-  setTimeout(()=>{
+  const already = isAlreadySubscribed() && document.getElementById('returningBanner') && !document.getElementById('returningBanner').classList.contains('hidden');
+  try{ localStorage.setItem(CONFIG.SUB_STORAGE_KEY, '1'); }catch(e){}
+  if(already){
+    saveSessionState('result');
     renderResult();
     show('view-result');
     trackEvent('result-shown-' + category);
     fireConfetti();
-  }, 1900);
+    return;
+  }
+  show('view-verifying');
+  setTimeout(()=>{
+    saveSessionState('result');
+    renderResult();
+    show('view-result');
+    trackEvent('result-shown-' + category);
+    fireConfetti();
+  }, 1500);
 }
 
-// Партнёрская ссылка (AliExpress) — одна общая для всех категорий и моделей
-const AFFILIATE_LINK = "https://s.click.aliexpress.com/e/_EwVTtzo";
+function getAffiliateUrl(modelName){
+  return (CONFIG.MODEL_LINKS && CONFIG.MODEL_LINKS[modelName]) || CONFIG.AFFILIATE_LINK;
+}
+
+const PLATFORM_TWEAK_META = {
+  phone: { ansIdx: 1, label: "Платформа", opts: [[0,"iOS (Apple)"],[1,"Android"],[2,"Любая"]] },
+  laptop: { ansIdx: 2, label: "ОС", opts: [[0,"Windows"],[1,"macOS"],[3,"Linux"],[2,"Любая"]] },
+  tablet: { ansIdx: 2, label: "ОС", opts: [[0,"iPadOS"],[1,"Android"],[2,"Windows"],[3,"Любая"]] },
+  tvbox: { ansIdx: 1, label: "Платформа", opts: [[0,"Google TV"],[1,"Яндекс ТВ"],[2,"Apple TV"],[3,"Любая"]] }
+};
+
+function syncQuickTweakControls(){
+  const bSel = document.getElementById('tweakBudget');
+  const pSel = document.getElementById('tweakPlatform');
+  const pLbl = document.getElementById('tweakPlatformLabel');
+  if(!bSel || !pSel) return;
+  const labels = PRICE_LABELS[category] || PRICE_LABELS.phone;
+  bSel.innerHTML = labels.map((lbl, idx)=>`<option value="${idx}" ${answers[0]===idx?'selected':''}>${escapeHtml(lbl)}</option>`).join('');
+  const meta = PLATFORM_TWEAK_META[category] || PLATFORM_TWEAK_META.phone;
+  if(pLbl) pLbl.textContent = meta.label;
+  pSel.innerHTML = meta.opts.map(([val, lbl])=>`<option value="${val}" ${answers[meta.ansIdx]===val?'selected':''}>${escapeHtml(lbl)}</option>`).join('');
+}
+
+function onQuickTweak(kind, val){
+  const num = parseInt(val, 10);
+  if(isNaN(num)) return;
+  if(kind === 'budget'){
+    answers[0] = num;
+  } else {
+    const meta = PLATFORM_TWEAK_META[category] || PLATFORM_TWEAK_META.phone;
+    answers[meta.ansIdx] = num;
+  }
+  aiResultCache = resolveBuildResult();
+  saveSessionState('result');
+  renderResult();
+}
+
+function setResultMode(mode){
+  resultMode = mode;
+  document.getElementById('tabCards')?.classList.toggle('active', mode === 'cards');
+  document.getElementById('tabCompare')?.classList.toggle('active', mode === 'compare');
+  document.getElementById('phoneCards')?.classList.toggle('hidden', mode !== 'cards');
+  document.getElementById('compareView')?.classList.toggle('hidden', mode !== 'compare');
+}
+
+function renderCompare(items){
+  const cmp = document.getElementById('compareView');
+  if(!cmp) return;
+  const top3 = items.slice(0, 3);
+  cmp.innerHTML = `
+    <div class="compare-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>${top3.map((p, i)=>`<th><span class="compare-rank">№${i+1}</span><br>${escapeHtml(p.name)}</th>`).join('')}</tr>
+        </thead>
+        <tbody>
+          <tr>${top3.map(p=>`<td><span class="compare-row-label">Совпадение</span><strong>${p.matchPct || 94}%</strong></td>`).join('')}</tr>
+          <tr>${top3.map(p=>`<td><span class="compare-row-label">Бюджет</span>${escapeHtml(p.priceLabel || '—')}</td>`).join('')}</tr>
+          <tr>${top3.map(p=>`<td><span class="compare-row-label">Фишка</span>${escapeHtml(p.tagline || '')}</td>`).join('')}</tr>
+          <tr>${top3.map(p=>`<td><span class="compare-row-label">Плюсы</span>${(p.specs||[]).map(s=>escapeHtml(s)).join('<br>')}</td>`).join('')}</tr>
+          <tr>${top3.map((p, i)=>`<td><a class="compare-buy" href="${escapeHtml(getAffiliateUrl(p.name))}" target="_blank" rel="noopener sponsored" onclick="trackEvent('accessory-click-' + category + '-${i+1}')">AliExpress →</a></td>`).join('')}</tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
 
 function renderResult(){
   const res = aiResultCache || resolveBuildResult();
+  aiResultCache = res;
   document.getElementById('resultSummary').textContent = res.summary;
+  syncQuickTweakControls();
   const wrap = document.getElementById('phoneCards');
   wrap.innerHTML='';
-  res.items.slice(0,3).forEach((p, i)=>{
+  const items = res.items.slice(0,3);
+  items.forEach((p, i)=>{
     const card = document.createElement('div');
     card.className='phone-card';
     card.style.setProperty('--card-delay', (i * 0.12) + 's');
+    const chipsHtml = (p.specs && p.specs.length)
+      ? `<div class="spec-chips">${p.specs.map(s=>`<span class="spec-chip">${escapeHtml(s)}</span>`).join('')}</div>`
+      : '';
+    const link = getAffiliateUrl(p.name);
     card.innerHTML = `
       <span class="rank">№${i+1}</span>
+      <div class="phone-card-top">
+        <span class="match-badge">${p.matchPct || 94}% совпадение</span>
+        <span class="price-badge">${escapeHtml(p.priceLabel||'')}</span>
+      </div>
       <h3>${escapeHtml(p.name)}</h3>
       <div class="tagline">${escapeHtml(p.tagline||'')}</div>
+      ${chipsHtml}
       <p>${escapeHtml(p.reason||'')}</p>
-      <a class="buy-btn" href="${AFFILIATE_LINK}" target="_blank" rel="noopener sponsored" onclick="trackEvent('accessory-click-' + category)">Смотреть на AliExpress →</a>
+      <a class="buy-btn" href="${escapeHtml(link)}" target="_blank" rel="noopener sponsored" onclick="trackEvent('accessory-click-' + category + '-${i+1}')">${i===0 ? 'Проверить цену и скидки →' : 'Смотреть на AliExpress →'}</a>
     `;
     wrap.appendChild(card);
   });
+  renderCompare(items);
+  setResultMode(resultMode);
   const note = document.getElementById('affiliateNote');
   if(note) note.classList.remove('hidden');
+}
+
+(function restoreSessionIfAny(){
+  try{
+    const raw = sessionStorage.getItem(CONFIG.STATE_STORAGE_KEY);
+    if(!raw) return;
+    const saved = JSON.parse(raw);
+    if(!saved || !saved.category || !Array.isArray(saved.answers)) return;
+    if(Date.now() - (saved.ts || 0) > 1000 * 60 * 60 * 6){ clearSessionState(); return; }
+    category = saved.category;
+    answers = saved.answers;
+    current = saved.current || 0;
+    document.querySelector('.phone')?.classList.toggle('laptop-mode', category === 'laptop');
+    if(saved.stage === 'result'){
+      setBattery(100);
+      aiResultCache = resolveBuildResult();
+      renderResult();
+      show('view-result');
+    } else if(saved.stage === 'gate'){
+      setBattery(100);
+      aiResultCache = resolveBuildResult();
+      prepareGate();
+    } else if(saved.stage === 'quiz' && answers.some(a => a !== null)){
+      show('view-quiz');
+      renderQuestion();
+    }
+  }catch(e){}
+})();
+
+function shareResult(){
+  const res = aiResultCache || resolveBuildResult();
+  const topNames = (res.items || []).slice(0,3).map((p,i)=>`${i+1}. ${p.name} (${p.matchPct || 94}%)`).join('\n');
+  const shareText = `Моя подборка от Пшеничного:\n${topNames}\n\nПройти тест: ${window.location.href}`;
+  trackEvent('share-result-' + category);
+  if(navigator.share){
+    navigator.share({ title: document.title, text: shareText, url: window.location.href }).catch(()=>{});
+    return;
+  }
+  const btn = document.getElementById('shareResultBtn');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(shareText).then(()=>{
+      if(btn){
+        const prev = btn.textContent;
+        btn.textContent = '✓ Скопировано!';
+        setTimeout(()=>{ btn.textContent = prev; }, 2000);
+      }
+    }).catch(()=>{});
+  }
 }
 
 function escapeHtml(s){
