@@ -622,6 +622,8 @@ h1.display{
 .btn{
   display:flex; align-items:center; justify-content:center; gap:8px;
   width:100%;
+  box-sizing:border-box;
+  text-decoration:none;
   border:none;
   border-radius:14px;
   padding:14px 16px;
@@ -1090,7 +1092,7 @@ button:focus-visible, a:focus-visible{
           </div>
           <div class="returning-banner hidden" id="returningBanner">✓ Подписка уже подтверждена ранее</div>
           <div class="gate-actions">
-            <button class="btn btn-tg" id="tgLink" onclick="onSubscribeClicked()">Подписаться на канал</button>
+            <a class="btn btn-tg" id="tgLink" href="https://t.me/pshenichny_Tech" rel="noopener" onclick="onSubscribeClicked()">Подписаться на канал</a>
             <button class="btn btn-coral hidden" id="getResultBtn" onclick="verifySub()">Я подписался! Получить результат</button>
             <p class="hint" id="subHint">Кнопка получения результата появится здесь после перехода в канал</p>
           </div>
@@ -1141,7 +1143,7 @@ button:focus-visible, a:focus-visible{
                 <a class="social-link" href="https://www.tiktok.com/@pshenichny_tech" target="_blank" rel="noopener">📱 TikTok</a>
                 <a class="social-link" href="https://www.instagram.com/pshenichny_tech" target="_blank" rel="noopener">📸 Instagram</a>
                 <a class="social-link" href="https://cabinet.vkvideo.ru/dashboard/@pshenichny_tech" target="_blank" rel="noopener">🎥 VK Видео</a>
-                <a class="social-link" href="https://telegram.me/pshenichny_Tech" target="_blank" rel="noopener">✈️ Telegram</a>
+                <a class="social-link" href="https://t.me/pshenichny_Tech" target="_blank" rel="noopener">✈️ Telegram</a>
               </div>
             </div>
 
@@ -1811,6 +1813,8 @@ function selectCategory(cat, ev){
 function startQuiz(){
   current = 0;
   answers = new Array(Q().length).fill(null);
+  subClicked = false;
+  subClickedAt = 0;
   trackEvent('quiz-start-' + category);
   saveSessionState('quiz');
   show('view-quiz');
@@ -1846,7 +1850,7 @@ function renderDots(){
 }
 
 const CONFIG = {
-  TELEGRAM_URL: "https://telegram.me/pshenichny_Tech",
+  TELEGRAM_URL: "https://t.me/pshenichny_Tech",
   AFFILIATE_LINK: "https://s.click.aliexpress.com/e/_EwVTtzo",
   SUB_STORAGE_KEY: "pshenichny_tg_sub_v1",
   STATE_STORAGE_KEY: "pshenichny_quiz_state_v1",
@@ -1854,19 +1858,45 @@ const CONFIG = {
   MODEL_LINKS: {}
 };
 
+const IS_MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
 let resultMode = 'cards';
+let subClicked = false;
+let subClickedAt = 0;
+
+(function initTelegramLink(){
+  const linkEl = document.getElementById('tgLink');
+  if(!linkEl) return;
+  linkEl.href = CONFIG.TELEGRAM_URL;
+  // На десктопе открываем в новой вкладке; на iOS/Android — прямой Universal Link без target="_blank",
+  // чтобы не создавать лишнюю пустую вкладку и не терять текущую страницу квиза
+  if(!IS_MOBILE){
+    linkEl.setAttribute('target', '_blank');
+  } else {
+    linkEl.removeAttribute('target');
+  }
+})();
 
 function saveSessionState(stage){
   try{
     if(!category) return;
-    sessionStorage.setItem(CONFIG.STATE_STORAGE_KEY, JSON.stringify({
-      category, current, answers, stage, ts: Date.now()
-    }));
+    const payload = JSON.stringify({
+      category, current, answers, stage,
+      subClicked: !!subClicked,
+      subClickedAt: subClickedAt || 0,
+      ts: Date.now()
+    });
+    try{ sessionStorage.setItem(CONFIG.STATE_STORAGE_KEY, payload); }catch(e){}
+    try{ localStorage.setItem(CONFIG.STATE_STORAGE_KEY, payload); }catch(e){}
   }catch(e){}
 }
 
 function clearSessionState(){
+  subClicked = false;
+  subClickedAt = 0;
   try{ sessionStorage.removeItem(CONFIG.STATE_STORAGE_KEY); }catch(e){}
+  try{ localStorage.removeItem(CONFIG.STATE_STORAGE_KEY); }catch(e){}
 }
 
 const PRICE_LABELS = {
@@ -3048,6 +3078,24 @@ function isAlreadySubscribed(){
   try{ return localStorage.getItem(CONFIG.SUB_STORAGE_KEY) === '1'; }catch(e){ return false; }
 }
 
+function revealResultButtonAfterSub(returned){
+  const getBtn = document.getElementById('getResultBtn');
+  const hint = document.getElementById('subHint');
+  if(getBtn){
+    getBtn.classList.remove('hidden');
+    getBtn.textContent = returned ? '✓ Готово! Открыть мою подборку →' : 'Я подписался! Получить результат';
+  }
+  if(hint){
+    if(returned){
+      hint.textContent = 'С возвращением! Жми оранжевую кнопку выше, чтобы открыть свой ТОП-3';
+    } else if(IS_IOS){
+      hint.textContent = 'После подписки нажми «◀» в левом верхнем углу экрана. Если вкладка закроется — просто открой ссылку снова, подборка уже сохранена';
+    } else {
+      hint.textContent = 'Если уже подписан — жми кнопку выше';
+    }
+  }
+}
+
 function prepareGate(){
   saveSessionState('gate');
   const res = aiResultCache || resolveBuildResult();
@@ -3068,21 +3116,38 @@ function prepareGate(){
     getBtn.classList.remove('hidden');
     getBtn.textContent = 'Открыть мою подборку →';
     document.getElementById('subHint').textContent = 'Спасибо, что с нами! Можешь сразу открыть результат';
+  } else if(subClicked){
+    revealResultButtonAfterSub(true);
   } else {
     getBtn.classList.add('hidden');
     getBtn.textContent = 'Я подписался! Получить результат';
-    document.getElementById('subHint').textContent = 'Кнопка получения результата появится здесь после перехода в канал';
+    document.getElementById('subHint').textContent = IS_IOS
+      ? 'После подписки вернись по кнопке «◀» в верхнем левом углу (или открой ссылку ещё раз — ответы сохраняются)'
+      : 'Кнопка получения результата появится здесь после перехода в канал';
   }
   show('view-gate');
 }
 
 function onSubscribeClicked(){
   trackEvent('subscribe-click-' + category);
+  subClicked = true;
+  subClickedAt = Date.now();
   saveSessionState('gate');
-  window.open(CONFIG.TELEGRAM_URL, '_blank', 'noopener');
-  document.getElementById('getResultBtn').classList.remove('hidden');
-  document.getElementById('subHint').textContent = 'Если уже подписан — жми кнопку ниже';
+  revealResultButtonAfterSub(false);
 }
+
+function handleReturnFromTelegram(){
+  if(!subClicked) return;
+  const gateView = document.getElementById('view-gate');
+  if(gateView && !gateView.classList.contains('hidden')){
+    revealResultButtonAfterSub(true);
+  }
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState === 'visible') handleReturnFromTelegram();
+});
+window.addEventListener('pageshow', ()=> handleReturnFromTelegram());
+window.addEventListener('focus', ()=> handleReturnFromTelegram());
 
 function fireConfetti(){
   const host = document.querySelector('.screen');
@@ -3233,7 +3298,11 @@ function renderResult(){
 
 (function restoreSessionIfAny(){
   try{
-    const raw = sessionStorage.getItem(CONFIG.STATE_STORAGE_KEY);
+    let raw = null;
+    try{ raw = sessionStorage.getItem(CONFIG.STATE_STORAGE_KEY); }catch(e){}
+    if(!raw){
+      try{ raw = localStorage.getItem(CONFIG.STATE_STORAGE_KEY); }catch(e){}
+    }
     if(!raw) return;
     const saved = JSON.parse(raw);
     if(!saved || !saved.category || !Array.isArray(saved.answers)) return;
@@ -3241,6 +3310,8 @@ function renderResult(){
     category = saved.category;
     answers = saved.answers;
     current = saved.current || 0;
+    subClicked = !!saved.subClicked;
+    subClickedAt = saved.subClickedAt || 0;
     document.querySelector('.phone')?.classList.toggle('laptop-mode', category === 'laptop');
     if(saved.stage === 'result'){
       setBattery(100);
@@ -3250,7 +3321,16 @@ function renderResult(){
     } else if(saved.stage === 'gate'){
       setBattery(100);
       aiResultCache = resolveBuildResult();
-      prepareGate();
+      if(subClicked && subClickedAt && (Date.now() - subClickedAt >= 2000)){
+        try{ localStorage.setItem(CONFIG.SUB_STORAGE_KEY, '1'); }catch(e){}
+        saveSessionState('result');
+        renderResult();
+        show('view-result');
+        trackEvent('result-shown-' + category);
+        fireConfetti();
+      } else {
+        prepareGate();
+      }
     } else if(saved.stage === 'quiz' && answers.some(a => a !== null)){
       show('view-quiz');
       renderQuestion();
